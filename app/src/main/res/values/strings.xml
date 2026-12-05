@@ -4,4 +4,5 @@
     <string name="no_link_handler">No app can open this link</string>
     <string name="script_notifications">Script notifications</string>
     <string name="script_notifications_silent">Silent script notifications</string>
+    <string name="widget_failed">Could not update the widget</string>
 </resources>

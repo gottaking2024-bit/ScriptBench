@@ -1,5 +1,7 @@
-const [base, quote] = String(args.widgetParameter ?? args.shortcutParameter ?? "EUR,USD")
-  .split(",").map(value => value.trim().toUpperCase());
+const currencyPair = String(args.widgetParameter ?? "").trim()
+  || String(args.shortcutParameter ?? "").trim()
+  || "EUR,USD";
+const [base, quote] = currencyPair.split(",").map(value => value.trim().toUpperCase());
 if (!/^[A-Z]{3}$/.test(base) || !/^[A-Z]{3}$/.test(quote ?? "") || base === quote) {
   throw new Error("Use two different ISO currency codes, for example EUR,USD.");
 }

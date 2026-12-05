@@ -264,8 +264,9 @@ private fun StudioApp(model: StudioModel, activity: MainActivity, incoming: Muta
                     val suppliedToken = intent.getStringExtra("widget_token")
                     val widgetAccess = widgetConfig != null && suppliedToken != null &&
                         suppliedToken == model.prefs.string("widget.$widgetId.token", "")
+                    val widgetParameter = widgetConfig?.scriptParameter?.takeIf { widgetAccess }
                     val args = JSONObject().put("queryParameters", params).put("shortcutParameter", parameter ?: JSONObject.NULL)
-                        .put("widgetParameter", if (widgetAccess) widgetConfig?.parameter else JSONObject.NULL)
+                        .put("widgetParameter", widgetParameter ?: JSONObject.NULL)
                     if (widgetAccess) model.run(script, activity, args)
                     else external = ExternalRun(script, args)
                 }

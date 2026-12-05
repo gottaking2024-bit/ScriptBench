@@ -40,7 +40,10 @@ import java.io.File
 import java.time.Instant
 import java.util.concurrent.TimeUnit
 
-data class WidgetConfig(val script: String, val parameter: String)
+data class WidgetConfig(val script: String, val parameter: String) {
+    val scriptParameter: String?
+        get() = parameter.takeUnless(String::isBlank)
+}
 
 class Preferences(context: Context) {
     private val store = context.getSharedPreferences("preferences", Context.MODE_PRIVATE)
@@ -165,6 +168,21 @@ class ScheduledScript(context: Context, params: WorkerParameters) : CoroutineWor
 }
 
 class ScriptWidgetProvider : AppWidgetProvider() {
+    override fun onReceive(context: Context, intent: Intent) {
+        super.onReceive(context, intent)
+        if (intent.action != Intent.ACTION_MY_PACKAGE_REPLACED) return
+
+        val manager = AppWidgetManager.getInstance(context)
+        val provider = ComponentName(context, ScriptWidgetProvider::class.java)
+        val preferences = Preferences(context)
+        for (id in manager.getAppWidgetIds(provider)) {
+            val config = preferences.widget(id) ?: continue
+            if (config.scriptParameter == null && !WidgetWork.image(context, id).isFile) {
+                WidgetWork.enqueue(context, id, true)
+            }
+        }
+    }
+
     override fun onUpdate(context: Context, manager: AppWidgetManager, ids: IntArray) {
         ids.forEach { id ->
             if (Preferences(context).widget(id) == null) WidgetWork.show(context, id, context.getString(R.string.configure_widget))
@@ -322,7 +340,7 @@ class RefreshWidget(context: Context, params: WorkerParameters) : CoroutineWorke
             else -> "small"
         }
         try {
-            val result = Runner.run(applicationContext, entry, JSONObject().put("widgetParameter", config.parameter), family)
+            val result = Runner.run(applicationContext, entry, JSONObject().put("widgetParameter", config.scriptParameter ?: JSONObject.NULL), family)
             val widget = result.widget ?: error("Call Script.setWidget() to publish a widget")
             val rendering = WidgetRenderer(prefs.dark(applicationContext)).render(widget, width, height)
             currentCoroutineContext().ensureActive()
@@ -347,7 +365,9 @@ class RefreshWidget(context: Context, params: WorkerParameters) : CoroutineWorke
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
-            WidgetWork.show(applicationContext, id, e.message ?: "Widget failed", entry, prefs.string("widget.$id.url", "").ifBlank { null })
+            val message = e.message?.lineSequence()?.firstOrNull()?.removePrefix("Error: ")
+                ?.takeIf(String::isNotBlank)?.take(140) ?: applicationContext.getString(R.string.widget_failed)
+            WidgetWork.show(applicationContext, id, message, entry, prefs.string("widget.$id.url", "").ifBlank { null })
         }
         Result.success()
     }

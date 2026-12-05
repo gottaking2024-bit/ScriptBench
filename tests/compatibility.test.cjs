@@ -5,7 +5,7 @@ const test = require("node:test");
 const vm = require("node:vm");
 const crypto = require("node:crypto");
 
-function createEnvironment(options = {}) {
+function createEnvironment(options = {}, httpReply = {answer: 42}) {
   const calls = [];
   const replies = [];
   const files = new Map();
@@ -33,7 +33,7 @@ function createEnvironment(options = {}) {
         const data = args[2];
         if (method === "http") {
           if (data[0].url.includes("unreachable")) replies.push([id, false, "TLS error"]);
-          else replies.push([id, true, { body: Buffer.from('{"answer":42}').toString("base64"),
+          else replies.push([id, true, { body: Buffer.from(JSON.stringify(httpReply)).toString("base64"),
             response: { statusCode: 200, headers: { "content-type": "application/json" } } }]);
         } else if (method === "ui.alert") {
           replies.push([id, true, { index: 0, fields: ["entered value"] }]);
@@ -320,4 +320,26 @@ test("Offline API index covers all class rows and all links are unique", () => {
   assert.equal(index.flatMap(item => item.members).length, 743);
   assert.ok(index.every(item => new Set(item.members.map(member => member.anchor)).size === item.members.length));
   assert.ok(index.find(item => item.name === "ListWidget").members.some(member => member.name === "presentSmall()"));
+});
+
+test("Finance gallery uses currency defaults for an empty widget parameter", async () => {
+  const script = fs.readFileSync(path.join(__dirname, "../app/src/main/assets/gallery/finance.js"), "utf8");
+  for (const widgetParameter of [undefined, null, "", "   ", "eur,usd"]) {
+    const env = createEnvironment({
+      family: "small", inWidget: true, inApp: false,
+      arguments: { widgetParameter }
+    }, {date: "2026-12-04", rates: {USD: 1.0801}});
+    const result = await env.run(script);
+    assert.equal(result.error, undefined);
+    assert.equal(result.widget.children[0].text, "EUR → USD");
+    assert.equal(result.widget.children[1].text, "1.0801");
+  }
+  const custom = createEnvironment({
+    family: "small", inWidget: true, inApp: false,
+    arguments: {widgetParameter: "", shortcutParameter: "usd,jpy"}
+  }, {date: "2026-12-04", rates: {JPY: 150.25}});
+  assert.equal((await custom.run(script)).widget.children[0].text, "USD → JPY");
+  const invalid = createEnvironment({arguments: {widgetParameter: "USD,USD"}});
+  assert.match((await invalid.run(script)).error, /different ISO currency codes/);
+  assert.equal(invalid.calls.some(([operation]) => operation === "async"), false);
 });
