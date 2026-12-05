@@ -1,64 +1,106 @@
-# ScriptBench
+<div align="center">
+  <img src="docs/media/scriptbench-icon.png" alt="Значок ScriptBench" width="104" height="104">
+  <h1>ScriptBench</h1>
+  <p>Редактор JavaScript и виджеты для Android 10 и новее.</p>
+  <p>
+    <a href="https://github.com/gottaking2024-bit/ScriptBench/releases/latest"><strong>Скачать APK</strong></a>
+    · <a href="CHANGELOG.md">Что нового</a>
+    · <a href="API_COMPATIBILITY.md">Совместимость со Scriptable</a>
+  </p>
+</div>
 
-Нативная среда JavaScript для Android 10 и новее. ScriptBench использует QuickJS, позволяет запускать скрипты, создавать виджеты и управлять библиотекой JavaScript. Это независимый проект с собственным интерфейсом. Совместимость с API Scriptable описана в [API_COMPATIBILITY.md](API_COMPATIBILITY.md).
+ScriptBench запускает JavaScript на QuickJS, хранит скрипты в локальной библиотеке и выводит их результат в виджеты на главном экране. Интерфейс доступен на русском и английском. Проект развивает совместимость с API Scriptable, включая `ListWidget`, `Request` и `FileManager`. [Таблица поддерживаемых API](API_COMPATIBILITY.md)
 
-## Сборка
+## Возможности
 
-Установите Android Studio с JDK 17 или 21, Android SDK Platform 36, Build-Tools 36.0.0, NDK 27.2.12479018 и CMake 3.22.1. Откройте каталог проекта. Android Studio создаст `local.properties` с путём к SDK. В терминале можно указать этот путь через `ANDROID_HOME`.
+| Раздел | Что доступно |
+| --- | --- |
+| **Редактор** | Подсветка JavaScript, номера строк, автодополнение, поиск и замена, Prettier, консоль и переход к строке ошибки |
+| **Библиотека** | Папки, избранное, поиск, импорт файлов `.js` и `.scriptable`, URL и меню «Поделиться», экспорт и резервные копии |
+| **Виджеты** | Предпросмотр `ListWidget`, изменение размера на главном экране, отдельный скрипт и параметр для каждого экземпляра |
+| **Автоматизация** | Расписание через WorkManager, ярлыки Android, ссылки `scriptbench://run` и запуск из Tasker |
+| **Разрешения** | Проверка импортированного кода, отдельные разрешения скриптов, личные файлы и хранение секретов через Android Keystore |
+
+## Интерфейс
+
+<table>
+  <thead>
+    <tr>
+      <th>Галерея скриптов</th>
+      <th>Предпросмотр виджета в редакторе</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><img src="docs/media/gallery.png" alt="Галерея ScriptBench на Android" width="288"></td>
+      <td><img src="docs/media/widget-preview.png" alt="Виджет Daily focus в предпросмотре ScriptBench" width="288"></td>
+    </tr>
+  </tbody>
+</table>
+
+## Быстрый старт
+
+1. Скачайте и установите APK из [последнего релиза](https://github.com/gottaking2024-bit/ScriptBench/releases/latest).
+2. Откройте галерею и добавьте готовый скрипт или нажмите **+**, чтобы создать свой.
+3. Для вывода на главный экран добавьте виджет ScriptBench из меню лаунчера и выберите нужный скрипт.
+
+В этом примере параметр экземпляра задаёт текст виджета.
+
+```javascript
+const widget = new ListWidget();
+widget.backgroundColor = new Color("192c56");
+
+const title = widget.addText(args.widgetParameter || "Привет, Android!");
+title.font = Font.boldSystemFont(20);
+title.textColor = Color.white();
+
+Script.setWidget(widget);
+if (config.runsInApp) await widget.presentSmall();
+```
+
+[Руководство по настройке виджетов и Tasker](docs/USAGE.md)
+
+## Последний релиз
+
+**0.1.3** исправляет автосохранение, обновление виджетов после правок, импорт при повороте экрана и чтение кодировок HTTPS-ответов. Проверки включают 29 автоматических тестов, из них 14 на эмуляторе Android 10. Через интерфейс также проверены импорт, поворот экрана, одобрение и запуск скрипта. [Релиз 0.1.3](https://github.com/gottaking2024-bit/ScriptBench/releases/tag/v0.1.3) · [Полный журнал изменений](CHANGELOG.md)
+
+## Сборка из исходников
+
+Откройте проект в Android Studio с JDK 17 или 21. Для сборки нужны Android SDK Platform 36, Build-Tools 36.0.0, NDK 27.2.12479018 и CMake 3.22.1. Android Studio настроит путь к SDK через `local.properties`. Для сборки из терминала его можно задать переменной `ANDROID_HOME`.
 
 ```sh
 ./gradlew :app:assembleDebug
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
-Debug APK включает `arm64-v8a`, `armeabi-v7a` и `x86_64`. Для установки Android 10 или новее разрешите устройство в `adb devices`.
+APK поддерживает `arm64-v8a`, `armeabi-v7a` и `x86_64`. Для установки через ADB разрешите подключение на устройстве.
 
-## Использование
+<details>
+<summary>Модули проекта и команды тестирования</summary>
 
-- Создайте скрипт через **+** или импортируйте `.js`, пакет `.scriptable` в формате JSON, URL, ссылку GitHub или текст. Через системное меню можно передать текст или файл. Импортированные скрипты открываются для проверки, где можно включить обнаруженные разрешения. Если при запуске не хватает разрешения, консоль открывает настройки скрипта.
-- Название, папка, цвет, значок, разрешения, экспорт и расписание доступны в меню карточки. Для перетаскивания включите ручной порядок в меню сортировки.
-- В редакторе нажмите **Run**, чтобы открыть консоль. Строки ошибок со ссылкой на `script.js` переводят курсор к соответствующей строке. Номер строки у открывающей фигурной скобки сворачивает блок. Повторное нажатие разворачивает его. Встроенный справочник содержит поиск по 60 разделам и 743 свойствам и методам оригинального API.
-- Создайте `ListWidget`, вызовите `Script.setWidget(widget)` и при необходимости `await widget.presentSmall()` для предпросмотра в приложении. Добавьте ScriptBench из меню виджетов лаунчера и выберите скрипт и параметр. Настройки отдельных экземпляров доступны на поддерживающих повторную настройку лаунчерах.
-- **Settings → Storage and backup** экспортирует библиотеку в JSON. Восстановление добавляет копии скриптов с новыми идентификаторами. Резервная копия содержит код, порядок, папки, цвет, значок и избранное. Разрешения, секреты, личные файлы, расписания и параметры экземпляров сохраняются отдельно от архива.
-
-### Запуск из Tasker и других приложений
-
-В Tasker выберите **Send Intent** с целью **Activity**. Используйте action `dev.scriptbench.app.RUN_SCRIPT`, package `dev.scriptbench.app` и строковый extra `scriptName` или `scriptId`. Extra `parameter` передаётся как `args.shortcutParameter`.
-
-```sh
-adb shell 'am start -a dev.scriptbench.app.RUN_SCRIPT -p dev.scriptbench.app --es scriptName "Battery level" --es parameter Example'
-```
-
-Ссылка также может иметь вид `scriptbench://run?scriptName=Battery%20level&parameter=Example`. Выдайте скрипту разрешение **Automation**. Android показывает запрос на подтверждение для внешних запусков. Для периодических задач доступны интервалы от 15 минут и условие зарядки. WorkManager и Android выбирают фактическое время запуска.
-
-### Изоляция
-
-У каждого запуска отдельный heap QuickJS, выделенный стек, предел времени выполнения и обработчик прерывания. Код выполняется в фоновом потоке. Разрешения на HTTPS, файлы, секреты, буфер обмена, внешние действия, уведомления и автоматизацию хранятся отдельно для каждого скрипта. Вызовы системных API проходят через список разрешённых операций. QuickJS загружается в процесс приложения. Изоляция на уровне отдельного процесса запланирована.
-
-Файлы изолированы по идентификатору скрипта. Keychain использует AES-GCM и Android Keystore. Для сети включена проверка TLS, предел ответа 2 МБ и запрет автоматического перенаправления. Операции интерфейса доступны только во время выполнения на переднем плане. Подключайте только проверенные модули из библиотеки. Они выполняются с полномочиями скрипта, который их импортирует.
-
-## Устройство проекта
-
-- `app` — Jetpack Compose, модель экрана, библиотека SQLite, импорт/экспорт, разрешения, Android API и WorkManager.
-- `runtime` — JNI-мост, QuickJS, очереди промисов, таймеры и слой совместимости Scriptable.
-- `widget` — измерение дерева ListWidget и рисование через Android Canvas.
-- `tests` — проверки JavaScript-совместимости и настольного JNI. Android-интеграционные тесты находятся в `app/src/androidTest` и `runtime/src/androidTest`.
-
-## Тесты
+| Модуль | Назначение |
+| --- | --- |
+| `app` | Интерфейс Jetpack Compose, библиотека SQLite, разрешения, автоматизация и подключение виджетов к Android |
+| `runtime` | QuickJS, JNI-мост, промисы, таймеры и слой совместимости Scriptable |
+| `widget` | Измерение дерева ListWidget и рисование через Android Canvas |
 
 ```sh
 node --test tests/*.test.cjs
 # Linux, установлены C-компилятор и JDK 17+
 ./scripts/test-native.sh
+./gradlew :app:testDebugUnitTest :app:lintDebug
 ./gradlew :app:connectedDebugAndroidTest :runtime:connectedDebugAndroidTest
 ```
 
-Тесты JavaScript используют контролируемые ответы нативного моста. Android-тесты проходят через реальный QuickJS, библиотеку, шифрование, Canvas и локальный HTTPS-сервер.
+Инструментальные тесты используют реальный QuickJS, SQLite, Android Keystore, Canvas и локальный HTTPS-сервер.
 
-Для 0.1.0 прошли 9 тестов JavaScript, нативная проверка JNI на Linux и 9 инструментальных тестов на эмуляторе Android 10. Выполнены сборка, Android Lint, проверка APK Signature Scheme v2 и выравнивания APK на 16 КБ.
+</details>
 
-## Источники и лицензии
+## Документация
 
-- Модель API сверялась с официальным справочником и примерами Scriptable. [Справочник Scriptable](https://scriptable.app/docs/)
-- QuickJS 2026-06-04 — MIT. [Сайт QuickJS](https://bellard.org/quickjs/) · [Текст лицензии](runtime/src/main/cpp/quickjs/LICENSE)
-- Prettier 3.10.2 — MIT. [Сайт Prettier](https://prettier.io/) · [Текст лицензии](app/src/main/assets/format/LICENSE)
+- [Руководство пользователя](docs/USAGE.md) — скрипты, виджеты, автоматизация и резервные копии.
+- [Совместимость со Scriptable](API_COMPATIBILITY.md) — API, альтернативы Android и ограничения.
+- [План развития](ROADMAP.md) — дальнейшие этапы проекта.
+- [Сообщить об ошибке](https://github.com/gottaking2024-bit/ScriptBench/issues/new) — укажите версию ScriptBench, модель устройства, версию Android и шаги для воспроизведения.
+
+QuickJS и Prettier поставляются с лицензиями MIT. [QuickJS](runtime/src/main/cpp/quickjs/LICENSE) · [Prettier](app/src/main/assets/format/LICENSE) · [Справочник Scriptable](https://scriptable.app/docs/)
