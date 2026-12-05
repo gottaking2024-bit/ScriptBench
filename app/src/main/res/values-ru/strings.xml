@@ -1,0 +1,7 @@
+<resources>
+    <string name="configure_widget">Настроить виджет</string>
+    <string name="widget_description">Виджет на главном экране, который отрисовывает скрипт.</string>
+    <string name="no_link_handler">Нет приложения для открытия ссылки</string>
+    <string name="script_notifications">Уведомления скриптов</string>
+    <string name="script_notifications_silent">Тихие уведомления скриптов</string>
+</resources>

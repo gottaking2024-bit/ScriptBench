@@ -1,0 +1,15 @@
+const widget = new ListWidget();
+widget.backgroundColor = new Color("192c56");
+widget.setPadding(16, 16, 16, 16);
+const title = widget.addText(Device.isCharging() ? "BATTERY • CHARGING" : "BATTERY");
+title.textColor = new Color("a6c5ff");
+title.font = Font.semiboldSystemFont(12);
+widget.addSpacer();
+const level = Device.batteryLevel();
+if (level < 0) throw new Error("Android could not read battery capacity.");
+const value = widget.addText(Math.round(level * 100) + "%");
+value.font = Font.boldRoundedSystemFont(36);
+value.textColor = Color.white();
+Script.setWidget(widget);
+widget.refreshAfterDate = new Date(Date.now() + 15 * 60 * 1000);
+if (config.runsInApp) await widget.presentSmall();

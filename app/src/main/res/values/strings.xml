@@ -1,0 +1,7 @@
+<resources>
+    <string name="configure_widget">Configure widget</string>
+    <string name="widget_description">Run a script to render your home screen widget.</string>
+    <string name="no_link_handler">No app can open this link</string>
+    <string name="script_notifications">Script notifications</string>
+    <string name="script_notifications_silent">Silent script notifications</string>
+</resources>

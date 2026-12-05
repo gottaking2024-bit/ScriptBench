@@ -1,0 +1,3453 @@
+[
+  {
+    "name": "Alert",
+    "url": "https://scriptable.app/docs/reference/alert/",
+    "status": "Android Alternative",
+    "note": "Действия, отмена, текстовые и защищённые поля, индекс выбора. Alert и sheet используют Android-диалог.",
+    "members": [
+      {
+        "name": "message",
+        "anchor": "message"
+      },
+      {
+        "name": "title",
+        "anchor": "title"
+      },
+      {
+        "name": "new Alert()",
+        "anchor": "new-alert"
+      },
+      {
+        "name": "addAction(title)",
+        "anchor": "addactiontitle"
+      },
+      {
+        "name": "addCancelAction(title)",
+        "anchor": "addcancelactiontitle"
+      },
+      {
+        "name": "addDestructiveAction(title)",
+        "anchor": "adddestructiveactiontitle"
+      },
+      {
+        "name": "addSecureTextField(placeholder, text)",
+        "anchor": "addsecuretextfieldplaceholder-text"
+      },
+      {
+        "name": "addTextField(placeholder, text)",
+        "anchor": "addtextfieldplaceholder-text"
+      },
+      {
+        "name": "present()",
+        "anchor": "present"
+      },
+      {
+        "name": "presentAlert()",
+        "anchor": "presentalert"
+      },
+      {
+        "name": "presentSheet()",
+        "anchor": "presentsheet"
+      },
+      {
+        "name": "textFieldValue(index)",
+        "anchor": "textfieldvalueindex"
+      }
+    ]
+  },
+  {
+    "name": "args",
+    "url": "https://scriptable.app/docs/reference/args/",
+    "status": "Partially Supported",
+    "note": "queryParameters, shortcutParameter, widgetParameter. Системное меню передаёт исходник импорту. Входы Siri, уведомлений и iOS Share Extension отсутствуют.",
+    "members": [
+      {
+        "name": "all",
+        "anchor": "all"
+      },
+      {
+        "name": "fileURLs",
+        "anchor": "fileurls"
+      },
+      {
+        "name": "images",
+        "anchor": "images"
+      },
+      {
+        "name": "length",
+        "anchor": "length"
+      },
+      {
+        "name": "notification",
+        "anchor": "notification"
+      },
+      {
+        "name": "plainTexts",
+        "anchor": "plaintexts"
+      },
+      {
+        "name": "queryParameters",
+        "anchor": "queryparameters"
+      },
+      {
+        "name": "shortcutParameter",
+        "anchor": "shortcutparameter"
+      },
+      {
+        "name": "siriShortcutArguments",
+        "anchor": "sirishortcutarguments"
+      },
+      {
+        "name": "urls",
+        "anchor": "urls"
+      },
+      {
+        "name": "widgetParameter",
+        "anchor": "widgetparameter"
+      },
+      {
+        "name": "widgetAction",
+        "anchor": "widgetaction"
+      }
+    ]
+  },
+  {
+    "name": "Calendar",
+    "url": "https://scriptable.app/docs/reference/calendar/",
+    "status": "Not Implemented",
+    "note": "Android Calendar Provider запланирован.",
+    "members": [
+      {
+        "name": "allowsContentModifications",
+        "anchor": "allowscontentmodifications"
+      },
+      {
+        "name": "color",
+        "anchor": "color"
+      },
+      {
+        "name": "identifier",
+        "anchor": "identifier"
+      },
+      {
+        "name": "isSubscribed",
+        "anchor": "issubscribed"
+      },
+      {
+        "name": "title",
+        "anchor": "title"
+      },
+      {
+        "name": "createForReminders(title)",
+        "anchor": "createforreminderstitle"
+      },
+      {
+        "name": "defaultForEvents()",
+        "anchor": "defaultforevents"
+      },
+      {
+        "name": "defaultForReminders()",
+        "anchor": "defaultforreminders"
+      },
+      {
+        "name": "findOrCreateForReminders(title)",
+        "anchor": "findorcreateforreminderstitle"
+      },
+      {
+        "name": "forEvents()",
+        "anchor": "forevents"
+      },
+      {
+        "name": "forEventsByTitle(title)",
+        "anchor": "foreventsbytitletitle"
+      },
+      {
+        "name": "forReminders()",
+        "anchor": "forreminders"
+      },
+      {
+        "name": "forRemindersByTitle(title)",
+        "anchor": "forremindersbytitletitle"
+      },
+      {
+        "name": "presentPicker(allowMultiple)",
+        "anchor": "presentpickerallowmultiple"
+      },
+      {
+        "name": "remove()",
+        "anchor": "remove"
+      },
+      {
+        "name": "save()",
+        "anchor": "save"
+      },
+      {
+        "name": "supportsAvailability(availability)",
+        "anchor": "supportsavailabilityavailability"
+      }
+    ]
+  },
+  {
+    "name": "CalendarEvent",
+    "url": "https://scriptable.app/docs/reference/calendarevent/",
+    "status": "Not Implemented",
+    "note": "Чтение и запись событий запланированы.",
+    "members": [
+      {
+        "name": "attendees",
+        "anchor": "attendees"
+      },
+      {
+        "name": "availability",
+        "anchor": "availability"
+      },
+      {
+        "name": "calendar",
+        "anchor": "calendar"
+      },
+      {
+        "name": "endDate",
+        "anchor": "enddate"
+      },
+      {
+        "name": "identifier",
+        "anchor": "identifier"
+      },
+      {
+        "name": "isAllDay",
+        "anchor": "isallday"
+      },
+      {
+        "name": "location",
+        "anchor": "location"
+      },
+      {
+        "name": "notes",
+        "anchor": "notes"
+      },
+      {
+        "name": "startDate",
+        "anchor": "startdate"
+      },
+      {
+        "name": "timeZone",
+        "anchor": "timezone"
+      },
+      {
+        "name": "title",
+        "anchor": "title"
+      },
+      {
+        "name": "new CalendarEvent()",
+        "anchor": "new-calendarevent"
+      },
+      {
+        "name": "addRecurrenceRule(recurrenceRule)",
+        "anchor": "addrecurrencerulerecurrencerule"
+      },
+      {
+        "name": "between(startDate, endDate, calendars)",
+        "anchor": "betweenstartdate-enddate-calendars"
+      },
+      {
+        "name": "lastWeek(calendars)",
+        "anchor": "lastweekcalendars"
+      },
+      {
+        "name": "nextWeek(calendars)",
+        "anchor": "nextweekcalendars"
+      },
+      {
+        "name": "presentCreate()",
+        "anchor": "presentcreate"
+      },
+      {
+        "name": "presentEdit()",
+        "anchor": "presentedit"
+      },
+      {
+        "name": "remove()",
+        "anchor": "remove"
+      },
+      {
+        "name": "removeAllRecurrenceRules()",
+        "anchor": "removeallrecurrencerules"
+      },
+      {
+        "name": "save()",
+        "anchor": "save"
+      },
+      {
+        "name": "thisWeek(calendars)",
+        "anchor": "thisweekcalendars"
+      },
+      {
+        "name": "today(calendars)",
+        "anchor": "todaycalendars"
+      },
+      {
+        "name": "tomorrow(calendars)",
+        "anchor": "tomorrowcalendars"
+      },
+      {
+        "name": "yesterday(calendars)",
+        "anchor": "yesterdaycalendars"
+      }
+    ]
+  },
+  {
+    "name": "CallbackURL",
+    "url": "https://scriptable.app/docs/reference/callbackurl/",
+    "status": "Not Implemented",
+    "note": "Протокол с ответными URL требует обработки обратных вызовов.",
+    "members": [
+      {
+        "name": "new CallbackURL(baseURL)",
+        "anchor": "new-callbackurlbaseurl"
+      },
+      {
+        "name": "addParameter(name, value)",
+        "anchor": "addparametername-value"
+      },
+      {
+        "name": "getURL()",
+        "anchor": "geturl"
+      },
+      {
+        "name": "open()",
+        "anchor": "open"
+      }
+    ]
+  },
+  {
+    "name": "Color",
+    "url": "https://scriptable.app/docs/reference/color/",
+    "status": "Partially Supported",
+    "note": "RGB/RGBA, HEX, цвета по имени, выбор светлого и тёмного цвета. Точные значения цветов Apple и рендеринг цветовых пространств могут отличаться.",
+    "members": [
+      {
+        "name": "alpha",
+        "anchor": "alpha"
+      },
+      {
+        "name": "blue",
+        "anchor": "blue"
+      },
+      {
+        "name": "green",
+        "anchor": "green"
+      },
+      {
+        "name": "hex",
+        "anchor": "hex"
+      },
+      {
+        "name": "red",
+        "anchor": "red"
+      },
+      {
+        "name": "new Color(hex, alpha)",
+        "anchor": "new-colorhex-alpha"
+      },
+      {
+        "name": "black()",
+        "anchor": "black"
+      },
+      {
+        "name": "blue()",
+        "anchor": "blue-1"
+      },
+      {
+        "name": "brown()",
+        "anchor": "brown"
+      },
+      {
+        "name": "clear()",
+        "anchor": "clear"
+      },
+      {
+        "name": "cyan()",
+        "anchor": "cyan"
+      },
+      {
+        "name": "darkGray()",
+        "anchor": "darkgray"
+      },
+      {
+        "name": "dynamic(lightColor, darkColor)",
+        "anchor": "dynamiclightcolor-darkcolor"
+      },
+      {
+        "name": "gray()",
+        "anchor": "gray"
+      },
+      {
+        "name": "green()",
+        "anchor": "green-1"
+      },
+      {
+        "name": "lightGray()",
+        "anchor": "lightgray"
+      },
+      {
+        "name": "magenta()",
+        "anchor": "magenta"
+      },
+      {
+        "name": "orange()",
+        "anchor": "orange"
+      },
+      {
+        "name": "purple()",
+        "anchor": "purple"
+      },
+      {
+        "name": "red()",
+        "anchor": "red-1"
+      },
+      {
+        "name": "white()",
+        "anchor": "white"
+      },
+      {
+        "name": "yellow()",
+        "anchor": "yellow"
+      }
+    ]
+  },
+  {
+    "name": "config",
+    "url": "https://scriptable.app/docs/reference/config/",
+    "status": "Partially Supported",
+    "note": "Работают runsInApp, runsInWidget и widgetFamily. Режимы Apple отключены.",
+    "members": [
+      {
+        "name": "runsFromHomeScreen",
+        "anchor": "runsfromhomescreen"
+      },
+      {
+        "name": "runsInAccessoryWidget",
+        "anchor": "runsinaccessorywidget"
+      },
+      {
+        "name": "runsInActionExtension",
+        "anchor": "runsinactionextension"
+      },
+      {
+        "name": "runsInApp",
+        "anchor": "runsinapp"
+      },
+      {
+        "name": "runsInNotification",
+        "anchor": "runsinnotification"
+      },
+      {
+        "name": "runsInWidget",
+        "anchor": "runsinwidget"
+      },
+      {
+        "name": "runsWithSiri",
+        "anchor": "runswithsiri"
+      },
+      {
+        "name": "widgetFamily",
+        "anchor": "widgetfamily"
+      }
+    ]
+  },
+  {
+    "name": "console",
+    "url": "https://scriptable.app/docs/reference/console/",
+    "status": "Partially Supported",
+    "note": "log, warn, error, info, debug; журнал ограничен размером и числом записей.",
+    "members": [
+      {
+        "name": "error(message)",
+        "anchor": "errormessage"
+      },
+      {
+        "name": "log(message)",
+        "anchor": "logmessage"
+      },
+      {
+        "name": "logError(message)",
+        "anchor": "logerrormessage"
+      },
+      {
+        "name": "warn(message)",
+        "anchor": "warnmessage"
+      }
+    ]
+  },
+  {
+    "name": "Contact",
+    "url": "https://scriptable.app/docs/reference/contact/",
+    "status": "Not Implemented",
+    "note": "Android Contacts Provider запланирован.",
+    "members": [
+      {
+        "name": "birthday",
+        "anchor": "birthday"
+      },
+      {
+        "name": "dates",
+        "anchor": "dates"
+      },
+      {
+        "name": "departmentName",
+        "anchor": "departmentname"
+      },
+      {
+        "name": "emailAddresses",
+        "anchor": "emailaddresses"
+      },
+      {
+        "name": "familyName",
+        "anchor": "familyname"
+      },
+      {
+        "name": "givenName",
+        "anchor": "givenname"
+      },
+      {
+        "name": "identifier",
+        "anchor": "identifier"
+      },
+      {
+        "name": "image",
+        "anchor": "image"
+      },
+      {
+        "name": "isBirthdayAvailable",
+        "anchor": "isbirthdayavailable"
+      },
+      {
+        "name": "isDatesAvailable",
+        "anchor": "isdatesavailable"
+      },
+      {
+        "name": "isDepartmentNameAvailable",
+        "anchor": "isdepartmentnameavailable"
+      },
+      {
+        "name": "isEmailAddressesAvailable",
+        "anchor": "isemailaddressesavailable"
+      },
+      {
+        "name": "isFamilyNameAvailable",
+        "anchor": "isfamilynameavailable"
+      },
+      {
+        "name": "isGiveNameAvailable",
+        "anchor": "isgivenameavailable"
+      },
+      {
+        "name": "isImageAvailable",
+        "anchor": "isimageavailable"
+      },
+      {
+        "name": "isJobTitleAvailable",
+        "anchor": "isjobtitleavailable"
+      },
+      {
+        "name": "isMiddleNameAvailable",
+        "anchor": "ismiddlenameavailable"
+      },
+      {
+        "name": "isNamePrefixAvailable",
+        "anchor": "isnameprefixavailable"
+      },
+      {
+        "name": "isNicknameAvailable",
+        "anchor": "isnicknameavailable"
+      },
+      {
+        "name": "isNoteAvailable",
+        "anchor": "isnoteavailable"
+      },
+      {
+        "name": "isOrganizationNameAvailable",
+        "anchor": "isorganizationnameavailable"
+      },
+      {
+        "name": "isPhoneNumbersAvailable",
+        "anchor": "isphonenumbersavailable"
+      },
+      {
+        "name": "isPostalAddressesAvailable",
+        "anchor": "ispostaladdressesavailable"
+      },
+      {
+        "name": "isSocialProfilesAvailable",
+        "anchor": "issocialprofilesavailable"
+      },
+      {
+        "name": "isURLAddressesAvailable",
+        "anchor": "isurladdressesavailable"
+      },
+      {
+        "name": "jobTitle",
+        "anchor": "jobtitle"
+      },
+      {
+        "name": "middleName",
+        "anchor": "middlename"
+      },
+      {
+        "name": "namePrefix",
+        "anchor": "nameprefix"
+      },
+      {
+        "name": "nickname",
+        "anchor": "nickname"
+      },
+      {
+        "name": "note",
+        "anchor": "note"
+      },
+      {
+        "name": "organizationName",
+        "anchor": "organizationname"
+      },
+      {
+        "name": "phoneNumbers",
+        "anchor": "phonenumbers"
+      },
+      {
+        "name": "postalAddresses",
+        "anchor": "postaladdresses"
+      },
+      {
+        "name": "socialProfiles",
+        "anchor": "socialprofiles"
+      },
+      {
+        "name": "urlAddresses",
+        "anchor": "urladdresses"
+      },
+      {
+        "name": "new Contact()",
+        "anchor": "new-contact"
+      },
+      {
+        "name": "add(contact, containerIdentifier)",
+        "anchor": "addcontact-containeridentifier"
+      },
+      {
+        "name": "all(containers)",
+        "anchor": "allcontainers"
+      },
+      {
+        "name": "delete(contact)",
+        "anchor": "deletecontact"
+      },
+      {
+        "name": "inGroups(groups)",
+        "anchor": "ingroupsgroups"
+      },
+      {
+        "name": "persistChanges()",
+        "anchor": "persistchanges"
+      },
+      {
+        "name": "update(contact)",
+        "anchor": "updatecontact"
+      }
+    ]
+  },
+  {
+    "name": "ContactsContainer",
+    "url": "https://scriptable.app/docs/reference/contactscontainer/",
+    "status": "Not Implemented",
+    "note": "Учётные записи контактов запланированы.",
+    "members": [
+      {
+        "name": "identifier",
+        "anchor": "identifier"
+      },
+      {
+        "name": "name",
+        "anchor": "name"
+      },
+      {
+        "name": "all()",
+        "anchor": "all"
+      },
+      {
+        "name": "default()",
+        "anchor": "default"
+      },
+      {
+        "name": "withIdentifier(identifier)",
+        "anchor": "withidentifieridentifier"
+      }
+    ]
+  },
+  {
+    "name": "ContactsGroup",
+    "url": "https://scriptable.app/docs/reference/contactsgroup/",
+    "status": "Not Implemented",
+    "note": "Группы контактов запланированы.",
+    "members": [
+      {
+        "name": "identifier",
+        "anchor": "identifier"
+      },
+      {
+        "name": "name",
+        "anchor": "name"
+      },
+      {
+        "name": "new ContactsGroup()",
+        "anchor": "new-contactsgroup"
+      },
+      {
+        "name": "add(group, containerIdentifier)",
+        "anchor": "addgroup-containeridentifier"
+      },
+      {
+        "name": "addMember(contact)",
+        "anchor": "addmembercontact"
+      },
+      {
+        "name": "all(containers)",
+        "anchor": "allcontainers"
+      },
+      {
+        "name": "delete(group)",
+        "anchor": "deletegroup"
+      },
+      {
+        "name": "removeMember(contact)",
+        "anchor": "removemembercontact"
+      },
+      {
+        "name": "update(group)",
+        "anchor": "updategroup"
+      }
+    ]
+  },
+  {
+    "name": "Data",
+    "url": "https://scriptable.app/docs/reference/data/",
+    "status": "Partially Supported",
+    "note": "Base64, байты, текст с указанной Android-кодировкой, файлы, PNG и JPEG. Предел 2 МБ для транспорта.",
+    "members": [
+      {
+        "name": "fromBase64String(base64String)",
+        "anchor": "frombase64stringbase64string"
+      },
+      {
+        "name": "fromBytes(bytes)",
+        "anchor": "frombytesbytes"
+      },
+      {
+        "name": "fromFile(filePath)",
+        "anchor": "fromfilefilepath"
+      },
+      {
+        "name": "fromJPEG(image)",
+        "anchor": "fromjpegimage"
+      },
+      {
+        "name": "fromPNG(image)",
+        "anchor": "frompngimage"
+      },
+      {
+        "name": "fromString(string)",
+        "anchor": "fromstringstring"
+      },
+      {
+        "name": "getBytes()",
+        "anchor": "getbytes"
+      },
+      {
+        "name": "toBase64String()",
+        "anchor": "tobase64string"
+      },
+      {
+        "name": "toRawString(encoding)",
+        "anchor": "torawstringencoding"
+      }
+    ]
+  },
+  {
+    "name": "DateFormatter",
+    "url": "https://scriptable.app/docs/reference/dateformatter/",
+    "status": "Android Alternative",
+    "note": "Форматы даты/времени, произвольный шаблон, locale и разбор даты. Шаблоны форматирует SimpleDateFormat.",
+    "members": [
+      {
+        "name": "dateFormat",
+        "anchor": "dateformat"
+      },
+      {
+        "name": "locale",
+        "anchor": "locale"
+      },
+      {
+        "name": "new DateFormatter()",
+        "anchor": "new-dateformatter"
+      },
+      {
+        "name": "date(str)",
+        "anchor": "datestr"
+      },
+      {
+        "name": "string(date)",
+        "anchor": "stringdate"
+      },
+      {
+        "name": "useFullDateStyle()",
+        "anchor": "usefulldatestyle"
+      },
+      {
+        "name": "useFullTimeStyle()",
+        "anchor": "usefulltimestyle"
+      },
+      {
+        "name": "useLongDateStyle()",
+        "anchor": "uselongdatestyle"
+      },
+      {
+        "name": "useLongTimeStyle()",
+        "anchor": "uselongtimestyle"
+      },
+      {
+        "name": "useMediumDateStyle()",
+        "anchor": "usemediumdatestyle"
+      },
+      {
+        "name": "useMediumTimeStyle()",
+        "anchor": "usemediumtimestyle"
+      },
+      {
+        "name": "useNoDateStyle()",
+        "anchor": "usenodatestyle"
+      },
+      {
+        "name": "useNoTimeStyle()",
+        "anchor": "usenotimestyle"
+      },
+      {
+        "name": "useShortDateStyle()",
+        "anchor": "useshortdatestyle"
+      },
+      {
+        "name": "useShortTimeStyle()",
+        "anchor": "useshorttimestyle"
+      }
+    ]
+  },
+  {
+    "name": "DatePicker",
+    "url": "https://scriptable.app/docs/reference/datepicker/",
+    "status": "Not Implemented",
+    "note": "Android date/time picker запланирован.",
+    "members": [
+      {
+        "name": "countdownDuration",
+        "anchor": "countdownduration"
+      },
+      {
+        "name": "initialDate",
+        "anchor": "initialdate"
+      },
+      {
+        "name": "maximumDate",
+        "anchor": "maximumdate"
+      },
+      {
+        "name": "minimumDate",
+        "anchor": "minimumdate"
+      },
+      {
+        "name": "minuteInterval",
+        "anchor": "minuteinterval"
+      },
+      {
+        "name": "new DatePicker()",
+        "anchor": "new-datepicker"
+      },
+      {
+        "name": "pickCountdownDuration()",
+        "anchor": "pickcountdownduration"
+      },
+      {
+        "name": "pickDate()",
+        "anchor": "pickdate"
+      },
+      {
+        "name": "pickDateAndTime()",
+        "anchor": "pickdateandtime"
+      },
+      {
+        "name": "pickTime()",
+        "anchor": "picktime"
+      }
+    ]
+  },
+  {
+    "name": "Device",
+    "url": "https://scriptable.app/docs/reference/device/",
+    "status": "Android Alternative",
+    "note": "Модель, версия Android, языки, заряд, яркость, звук, экран, тема и энергосбережение. Точная ориентация корпуса и установка глобальной яркости отсутствуют.",
+    "members": [
+      {
+        "name": "batteryLevel()",
+        "anchor": "batterylevel"
+      },
+      {
+        "name": "isCharging()",
+        "anchor": "ischarging"
+      },
+      {
+        "name": "isDischarging()",
+        "anchor": "isdischarging"
+      },
+      {
+        "name": "isFaceDown()",
+        "anchor": "isfacedown"
+      },
+      {
+        "name": "isFaceUp()",
+        "anchor": "isfaceup"
+      },
+      {
+        "name": "isFullyCharged()",
+        "anchor": "isfullycharged"
+      },
+      {
+        "name": "isInLandscapeLeft()",
+        "anchor": "isinlandscapeleft"
+      },
+      {
+        "name": "isInLandscapeRight()",
+        "anchor": "isinlandscaperight"
+      },
+      {
+        "name": "isInPortrait()",
+        "anchor": "isinportrait"
+      },
+      {
+        "name": "isInPortraitUpsideDown()",
+        "anchor": "isinportraitupsidedown"
+      },
+      {
+        "name": "isPad()",
+        "anchor": "ispad"
+      },
+      {
+        "name": "isPhone()",
+        "anchor": "isphone"
+      },
+      {
+        "name": "isUsingDarkAppearance()",
+        "anchor": "isusingdarkappearance"
+      },
+      {
+        "name": "language()",
+        "anchor": "language"
+      },
+      {
+        "name": "locale()",
+        "anchor": "locale"
+      },
+      {
+        "name": "model()",
+        "anchor": "model"
+      },
+      {
+        "name": "name()",
+        "anchor": "name"
+      },
+      {
+        "name": "preferredLanguages()",
+        "anchor": "preferredlanguages"
+      },
+      {
+        "name": "screenBrightness()",
+        "anchor": "screenbrightness"
+      },
+      {
+        "name": "screenResolution()",
+        "anchor": "screenresolution"
+      },
+      {
+        "name": "screenScale()",
+        "anchor": "screenscale"
+      },
+      {
+        "name": "screenSize()",
+        "anchor": "screensize"
+      },
+      {
+        "name": "setScreenBrightness(percentage)",
+        "anchor": "setscreenbrightnesspercentage"
+      },
+      {
+        "name": "systemName()",
+        "anchor": "systemname"
+      },
+      {
+        "name": "systemVersion()",
+        "anchor": "systemversion"
+      },
+      {
+        "name": "volume()",
+        "anchor": "volume"
+      }
+    ]
+  },
+  {
+    "name": "Dictation",
+    "url": "https://scriptable.app/docs/reference/dictation/",
+    "status": "Not Implemented",
+    "note": "Android SpeechRecognizer запланирован.",
+    "members": [
+      {
+        "name": "start(locale)",
+        "anchor": "startlocale"
+      }
+    ]
+  },
+  {
+    "name": "DocumentPicker",
+    "url": "https://scriptable.app/docs/reference/documentpicker/",
+    "status": "Not Implemented",
+    "note": "Приложение использует Android Storage Access Framework для импорта и экспорта. Запуск из скрипта запланирован.",
+    "members": [
+      {
+        "name": "export(path)",
+        "anchor": "exportpath"
+      },
+      {
+        "name": "exportData(data, name)",
+        "anchor": "exportdatadata-name"
+      },
+      {
+        "name": "exportImage(image, name)",
+        "anchor": "exportimageimage-name"
+      },
+      {
+        "name": "exportString(content, name)",
+        "anchor": "exportstringcontent-name"
+      },
+      {
+        "name": "open(types)",
+        "anchor": "opentypes"
+      },
+      {
+        "name": "openFile()",
+        "anchor": "openfile"
+      },
+      {
+        "name": "openFolder()",
+        "anchor": "openfolder"
+      }
+    ]
+  },
+  {
+    "name": "DrawContext",
+    "url": "https://scriptable.app/docs/reference/drawcontext/",
+    "status": "Android Alternative",
+    "note": "Фигуры, контуры, текст, картинки, прозрачность, масштаб экрана и поворот. Canvas, шрифты и сглаживание Android.",
+    "members": [
+      {
+        "name": "opaque",
+        "anchor": "opaque"
+      },
+      {
+        "name": "respectScreenScale",
+        "anchor": "respectscreenscale"
+      },
+      {
+        "name": "size",
+        "anchor": "size"
+      },
+      {
+        "name": "new DrawContext()",
+        "anchor": "new-drawcontext"
+      },
+      {
+        "name": "addPath(path)",
+        "anchor": "addpathpath"
+      },
+      {
+        "name": "drawImageAtPoint(image, point)",
+        "anchor": "drawimageatpointimage-point"
+      },
+      {
+        "name": "drawImageInRect(image, rect, rotation)",
+        "anchor": "drawimageinrectimage-rect-rotation"
+      },
+      {
+        "name": "drawText(text, pos)",
+        "anchor": "drawtexttext-pos"
+      },
+      {
+        "name": "drawTextInRect(text, rect)",
+        "anchor": "drawtextinrecttext-rect"
+      },
+      {
+        "name": "fill(rect)",
+        "anchor": "fillrect"
+      },
+      {
+        "name": "fillEllipse(rect)",
+        "anchor": "fillellipserect"
+      },
+      {
+        "name": "fillPath()",
+        "anchor": "fillpath"
+      },
+      {
+        "name": "fillRect(rect)",
+        "anchor": "fillrectrect"
+      },
+      {
+        "name": "getImage()",
+        "anchor": "getimage"
+      },
+      {
+        "name": "setFillColor(color)",
+        "anchor": "setfillcolorcolor"
+      },
+      {
+        "name": "setFont(font)",
+        "anchor": "setfontfont"
+      },
+      {
+        "name": "setFontSize(size)",
+        "anchor": "setfontsizesize"
+      },
+      {
+        "name": "setLineWidth(width)",
+        "anchor": "setlinewidthwidth"
+      },
+      {
+        "name": "setStrokeColor(color)",
+        "anchor": "setstrokecolorcolor"
+      },
+      {
+        "name": "setTextAlignedCenter()",
+        "anchor": "settextalignedcenter"
+      },
+      {
+        "name": "setTextAlignedLeft()",
+        "anchor": "settextalignedleft"
+      },
+      {
+        "name": "setTextAlignedRight()",
+        "anchor": "settextalignedright"
+      },
+      {
+        "name": "setTextColor(color)",
+        "anchor": "settextcolorcolor"
+      },
+      {
+        "name": "stroke(rect)",
+        "anchor": "strokerect"
+      },
+      {
+        "name": "strokeEllipse(rect)",
+        "anchor": "strokeellipserect"
+      },
+      {
+        "name": "strokePath()",
+        "anchor": "strokepath"
+      },
+      {
+        "name": "strokeRect(rect)",
+        "anchor": "strokerectrect"
+      }
+    ]
+  },
+  {
+    "name": "FileManager",
+    "url": "https://scriptable.app/docs/reference/filemanager/",
+    "status": "Partially Supported",
+    "note": "local(), каталог документов, библиотеки, кэша и временных файлов. Чтение, запись, копирование, перемещение и метаданные внутри каталога скрипта. Службы iCloud, UTI, теги и закладки Apple недоступны.",
+    "members": [
+      {
+        "name": "addTag(filePath, tag)",
+        "anchor": "addtagfilepath-tag"
+      },
+      {
+        "name": "allExtendedAttributes(filePath)",
+        "anchor": "allextendedattributesfilepath"
+      },
+      {
+        "name": "allFileBookmarks()",
+        "anchor": "allfilebookmarks"
+      },
+      {
+        "name": "allTags(filePath)",
+        "anchor": "alltagsfilepath"
+      },
+      {
+        "name": "bookmarkedPath(name)",
+        "anchor": "bookmarkedpathname"
+      },
+      {
+        "name": "bookmarkExists(name)",
+        "anchor": "bookmarkexistsname"
+      },
+      {
+        "name": "cacheDirectory()",
+        "anchor": "cachedirectory"
+      },
+      {
+        "name": "copy(sourceFilePath, destinationFilePath)",
+        "anchor": "copysourcefilepath-destinationfilepath"
+      },
+      {
+        "name": "createDirectory(path, intermediateDirectories)",
+        "anchor": "createdirectorypath-intermediatedirectories"
+      },
+      {
+        "name": "creationDate(filePath)",
+        "anchor": "creationdatefilepath"
+      },
+      {
+        "name": "documentsDirectory()",
+        "anchor": "documentsdirectory"
+      },
+      {
+        "name": "downloadFileFromiCloud(filePath)",
+        "anchor": "downloadfilefromicloudfilepath"
+      },
+      {
+        "name": "fileExists(filePath)",
+        "anchor": "fileexistsfilepath"
+      },
+      {
+        "name": "fileExtension(filePath)",
+        "anchor": "fileextensionfilepath"
+      },
+      {
+        "name": "fileName(filePath, includeFileExtension)",
+        "anchor": "filenamefilepath-includefileextension"
+      },
+      {
+        "name": "fileSize(filePath)",
+        "anchor": "filesizefilepath"
+      },
+      {
+        "name": "getUTI(filePath)",
+        "anchor": "getutifilepath"
+      },
+      {
+        "name": "iCloud()",
+        "anchor": "icloud"
+      },
+      {
+        "name": "isDirectory(path)",
+        "anchor": "isdirectorypath"
+      },
+      {
+        "name": "isFileDownloaded(filePath)",
+        "anchor": "isfiledownloadedfilepath"
+      },
+      {
+        "name": "isFileStoredIniCloud(filePath)",
+        "anchor": "isfilestoredinicloudfilepath"
+      },
+      {
+        "name": "joinPath(lhsPath, rhsPath)",
+        "anchor": "joinpathlhspath-rhspath"
+      },
+      {
+        "name": "libraryDirectory()",
+        "anchor": "librarydirectory"
+      },
+      {
+        "name": "listContents(directoryPath)",
+        "anchor": "listcontentsdirectorypath"
+      },
+      {
+        "name": "local()",
+        "anchor": "local"
+      },
+      {
+        "name": "modificationDate(filePath)",
+        "anchor": "modificationdatefilepath"
+      },
+      {
+        "name": "move(sourceFilePath, destinationFilePath)",
+        "anchor": "movesourcefilepath-destinationfilepath"
+      },
+      {
+        "name": "read(filePath)",
+        "anchor": "readfilepath"
+      },
+      {
+        "name": "readExtendedAttribute(filePath, name)",
+        "anchor": "readextendedattributefilepath-name"
+      },
+      {
+        "name": "readImage(filePath)",
+        "anchor": "readimagefilepath"
+      },
+      {
+        "name": "readString(filePath)",
+        "anchor": "readstringfilepath"
+      },
+      {
+        "name": "remove(filePath)",
+        "anchor": "removefilepath"
+      },
+      {
+        "name": "removeExtendedAttribute(filePath, name)",
+        "anchor": "removeextendedattributefilepath-name"
+      },
+      {
+        "name": "removeTag(filePath, tag)",
+        "anchor": "removetagfilepath-tag"
+      },
+      {
+        "name": "temporaryDirectory()",
+        "anchor": "temporarydirectory"
+      },
+      {
+        "name": "write(filePath, content)",
+        "anchor": "writefilepath-content"
+      },
+      {
+        "name": "writeExtendedAttribute(filePath, value, name)",
+        "anchor": "writeextendedattributefilepath-value-name"
+      },
+      {
+        "name": "writeImage(filePath, image)",
+        "anchor": "writeimagefilepath-image"
+      },
+      {
+        "name": "writeString(filePath, content)",
+        "anchor": "writestringfilepath-content"
+      }
+    ]
+  },
+  {
+    "name": "Font",
+    "url": "https://scriptable.app/docs/reference/font/",
+    "status": "Android Alternative",
+    "note": "Системные гарнитуры и размеры, веса, моноширинный шрифт и стили текста. Шрифты отрисовывает Android.",
+    "members": [
+      {
+        "name": "new Font(name, size)",
+        "anchor": "new-fontname-size"
+      },
+      {
+        "name": "blackMonospacedSystemFont(size)",
+        "anchor": "blackmonospacedsystemfontsize"
+      },
+      {
+        "name": "blackRoundedSystemFont(size)",
+        "anchor": "blackroundedsystemfontsize"
+      },
+      {
+        "name": "blackSystemFont(size)",
+        "anchor": "blacksystemfontsize"
+      },
+      {
+        "name": "body()",
+        "anchor": "body"
+      },
+      {
+        "name": "boldMonospacedSystemFont(size)",
+        "anchor": "boldmonospacedsystemfontsize"
+      },
+      {
+        "name": "boldRoundedSystemFont(size)",
+        "anchor": "boldroundedsystemfontsize"
+      },
+      {
+        "name": "boldSystemFont(size)",
+        "anchor": "boldsystemfontsize"
+      },
+      {
+        "name": "callout()",
+        "anchor": "callout"
+      },
+      {
+        "name": "caption1()",
+        "anchor": "caption1"
+      },
+      {
+        "name": "caption2()",
+        "anchor": "caption2"
+      },
+      {
+        "name": "footnote()",
+        "anchor": "footnote"
+      },
+      {
+        "name": "headline()",
+        "anchor": "headline"
+      },
+      {
+        "name": "heavyMonospacedSystemFont(size)",
+        "anchor": "heavymonospacedsystemfontsize"
+      },
+      {
+        "name": "heavyRoundedSystemFont(size)",
+        "anchor": "heavyroundedsystemfontsize"
+      },
+      {
+        "name": "heavySystemFont(size)",
+        "anchor": "heavysystemfontsize"
+      },
+      {
+        "name": "italicSystemFont(size)",
+        "anchor": "italicsystemfontsize"
+      },
+      {
+        "name": "largeTitle()",
+        "anchor": "largetitle"
+      },
+      {
+        "name": "lightMonospacedSystemFont(size)",
+        "anchor": "lightmonospacedsystemfontsize"
+      },
+      {
+        "name": "lightRoundedSystemFont(size)",
+        "anchor": "lightroundedsystemfontsize"
+      },
+      {
+        "name": "lightSystemFont(size)",
+        "anchor": "lightsystemfontsize"
+      },
+      {
+        "name": "mediumMonospacedSystemFont(size)",
+        "anchor": "mediummonospacedsystemfontsize"
+      },
+      {
+        "name": "mediumRoundedSystemFont(size)",
+        "anchor": "mediumroundedsystemfontsize"
+      },
+      {
+        "name": "mediumSystemFont(size)",
+        "anchor": "mediumsystemfontsize"
+      },
+      {
+        "name": "regularMonospacedSystemFont(size)",
+        "anchor": "regularmonospacedsystemfontsize"
+      },
+      {
+        "name": "regularRoundedSystemFont(size)",
+        "anchor": "regularroundedsystemfontsize"
+      },
+      {
+        "name": "regularSystemFont(size)",
+        "anchor": "regularsystemfontsize"
+      },
+      {
+        "name": "semiboldMonospacedSystemFont(size)",
+        "anchor": "semiboldmonospacedsystemfontsize"
+      },
+      {
+        "name": "semiboldRoundedSystemFont(size)",
+        "anchor": "semiboldroundedsystemfontsize"
+      },
+      {
+        "name": "semiboldSystemFont(size)",
+        "anchor": "semiboldsystemfontsize"
+      },
+      {
+        "name": "subheadline()",
+        "anchor": "subheadline"
+      },
+      {
+        "name": "systemFont(size)",
+        "anchor": "systemfontsize"
+      },
+      {
+        "name": "thinMonospacedSystemFont(size)",
+        "anchor": "thinmonospacedsystemfontsize"
+      },
+      {
+        "name": "thinRoundedSystemFont(size)",
+        "anchor": "thinroundedsystemfontsize"
+      },
+      {
+        "name": "thinSystemFont(size)",
+        "anchor": "thinsystemfontsize"
+      },
+      {
+        "name": "title1()",
+        "anchor": "title1"
+      },
+      {
+        "name": "title2()",
+        "anchor": "title2"
+      },
+      {
+        "name": "title3()",
+        "anchor": "title3"
+      },
+      {
+        "name": "ultraLightMonospacedSystemFont(size)",
+        "anchor": "ultralightmonospacedsystemfontsize"
+      },
+      {
+        "name": "ultraLightRoundedSystemFont(size)",
+        "anchor": "ultralightroundedsystemfontsize"
+      },
+      {
+        "name": "ultraLightSystemFont(size)",
+        "anchor": "ultralightsystemfontsize"
+      }
+    ]
+  },
+  {
+    "name": "Image",
+    "url": "https://scriptable.app/docs/reference/image/",
+    "status": "Android Alternative",
+    "note": "Размер, декодирование встроенными Android-кодеками, загрузка из Data и файлов, векторные команды холста.",
+    "members": [
+      {
+        "name": "size",
+        "anchor": "size"
+      },
+      {
+        "name": "fromData(data)",
+        "anchor": "fromdatadata"
+      },
+      {
+        "name": "fromFile(filePath)",
+        "anchor": "fromfilefilepath"
+      }
+    ]
+  },
+  {
+    "name": "importModule",
+    "url": "https://scriptable.app/docs/reference/importmodule/",
+    "status": "Partially Supported",
+    "note": "CommonJS с кэшем в пределах запуска, путь в библиотеке, расширение .js, вложенный index.js. Импортируются одобренные скрипты. Пути iCloud и произвольная файловая система недоступны.",
+    "members": []
+  },
+  {
+    "name": "Keychain",
+    "url": "https://scriptable.app/docs/reference/keychain/",
+    "status": "Android Alternative",
+    "note": "contains, get, set, remove. Секреты изолированы по скрипту и шифруются ключом Android Keystore.",
+    "members": [
+      {
+        "name": "contains(key)",
+        "anchor": "containskey"
+      },
+      {
+        "name": "get(key)",
+        "anchor": "getkey"
+      },
+      {
+        "name": "remove(key)",
+        "anchor": "removekey"
+      },
+      {
+        "name": "set(key, value)",
+        "anchor": "setkey-value"
+      }
+    ]
+  },
+  {
+    "name": "LinearGradient",
+    "url": "https://scriptable.app/docs/reference/lineargradient/",
+    "status": "Android Alternative",
+    "note": "Цвета, позиции и направление через Android Canvas.",
+    "members": [
+      {
+        "name": "colors",
+        "anchor": "colors"
+      },
+      {
+        "name": "endPoint",
+        "anchor": "endpoint"
+      },
+      {
+        "name": "locations",
+        "anchor": "locations"
+      },
+      {
+        "name": "startPoint",
+        "anchor": "startpoint"
+      },
+      {
+        "name": "new LinearGradient()",
+        "anchor": "new-lineargradient"
+      }
+    ]
+  },
+  {
+    "name": "ListWidget",
+    "url": "https://scriptable.app/docs/reference/listwidget/",
+    "status": "Partially Supported",
+    "note": "Текст, стеки, даты, изображения, спейсеры, фон, URL, параметры, предпросмотр S/M/L/XL и refreshAfterDate. Элементы управления iOS и аксессуарные виджеты отсутствуют.",
+    "members": [
+      {
+        "name": "addAccessoryWidgetBackground",
+        "anchor": "addaccessorywidgetbackground"
+      },
+      {
+        "name": "backgroundColor",
+        "anchor": "backgroundcolor"
+      },
+      {
+        "name": "backgroundGradient",
+        "anchor": "backgroundgradient"
+      },
+      {
+        "name": "backgroundImage",
+        "anchor": "backgroundimage"
+      },
+      {
+        "name": "backgroundStyle",
+        "anchor": "backgroundstyle"
+      },
+      {
+        "name": "refreshAfterDate",
+        "anchor": "refreshafterdate"
+      },
+      {
+        "name": "spacing",
+        "anchor": "spacing"
+      },
+      {
+        "name": "url",
+        "anchor": "url"
+      },
+      {
+        "name": "new ListWidget()",
+        "anchor": "new-listwidget"
+      },
+      {
+        "name": "addDate(date)",
+        "anchor": "adddatedate"
+      },
+      {
+        "name": "addImage(image)",
+        "anchor": "addimageimage"
+      },
+      {
+        "name": "addSpacer(length)",
+        "anchor": "addspacerlength"
+      },
+      {
+        "name": "addStack()",
+        "anchor": "addstack"
+      },
+      {
+        "name": "addProgress(value, options)",
+        "anchor": "addprogressvalue-options"
+      },
+      {
+        "name": "addButton(title, options)",
+        "anchor": "addbuttontitle-options"
+      },
+      {
+        "name": "addRefreshButton(title)",
+        "anchor": "addrefreshbuttontitle"
+      },
+      {
+        "name": "addToggle(title, isOn, options)",
+        "anchor": "addtoggletitle-ison-options"
+      },
+      {
+        "name": "addText(text)",
+        "anchor": "addtexttext"
+      },
+      {
+        "name": "presentAccessoryCircular()",
+        "anchor": "presentaccessorycircular"
+      },
+      {
+        "name": "presentAccessoryInline()",
+        "anchor": "presentaccessoryinline"
+      },
+      {
+        "name": "presentAccessoryRectangular()",
+        "anchor": "presentaccessoryrectangular"
+      },
+      {
+        "name": "presentExtraLarge()",
+        "anchor": "presentextralarge"
+      },
+      {
+        "name": "presentExtraLargePortrait()",
+        "anchor": "presentextralargeportrait"
+      },
+      {
+        "name": "presentLarge()",
+        "anchor": "presentlarge"
+      },
+      {
+        "name": "presentMedium()",
+        "anchor": "presentmedium"
+      },
+      {
+        "name": "presentSmall()",
+        "anchor": "presentsmall"
+      },
+      {
+        "name": "setPadding(top, leading, bottom, trailing)",
+        "anchor": "setpaddingtop-leading-bottom-trailing"
+      },
+      {
+        "name": "useDefaultPadding()",
+        "anchor": "usedefaultpadding"
+      }
+    ]
+  },
+  {
+    "name": "Location",
+    "url": "https://scriptable.app/docs/reference/location/",
+    "status": "Not Implemented",
+    "note": "Доступ к Android LocationManager запланирован.",
+    "members": [
+      {
+        "name": "current()",
+        "anchor": "current"
+      },
+      {
+        "name": "reverseGeocode(latitude, longitude, locale)",
+        "anchor": "reversegeocodelatitude-longitude-locale"
+      },
+      {
+        "name": "setAccuracyToBest()",
+        "anchor": "setaccuracytobest"
+      },
+      {
+        "name": "setAccuracyToHundredMeters()",
+        "anchor": "setaccuracytohundredmeters"
+      },
+      {
+        "name": "setAccuracyToKilometer()",
+        "anchor": "setaccuracytokilometer"
+      },
+      {
+        "name": "setAccuracyToTenMeters()",
+        "anchor": "setaccuracytotenmeters"
+      },
+      {
+        "name": "setAccuracyToThreeKilometers()",
+        "anchor": "setaccuracytothreekilometers"
+      }
+    ]
+  },
+  {
+    "name": "Mail",
+    "url": "https://scriptable.app/docs/reference/mail/",
+    "status": "Not Implemented",
+    "note": "Системный выбор почтового клиента запланирован.",
+    "members": [
+      {
+        "name": "bccRecipients",
+        "anchor": "bccrecipients"
+      },
+      {
+        "name": "body",
+        "anchor": "body"
+      },
+      {
+        "name": "ccRecipients",
+        "anchor": "ccrecipients"
+      },
+      {
+        "name": "isBodyHTML",
+        "anchor": "isbodyhtml"
+      },
+      {
+        "name": "preferredSendingEmailAddress",
+        "anchor": "preferredsendingemailaddress"
+      },
+      {
+        "name": "subject",
+        "anchor": "subject"
+      },
+      {
+        "name": "toRecipients",
+        "anchor": "torecipients"
+      },
+      {
+        "name": "new Mail()",
+        "anchor": "new-mail"
+      },
+      {
+        "name": "addDataAttachment(data, mimeType, filename)",
+        "anchor": "adddataattachmentdata-mimetype-filename"
+      },
+      {
+        "name": "addFileAttachment(filePath)",
+        "anchor": "addfileattachmentfilepath"
+      },
+      {
+        "name": "addImageAttachment(image)",
+        "anchor": "addimageattachmentimage"
+      },
+      {
+        "name": "send()",
+        "anchor": "send"
+      }
+    ]
+  },
+  {
+    "name": "Message",
+    "url": "https://scriptable.app/docs/reference/message/",
+    "status": "Not Implemented",
+    "note": "Запуск клиента сообщений запланирован.",
+    "members": [
+      {
+        "name": "body",
+        "anchor": "body"
+      },
+      {
+        "name": "recipients",
+        "anchor": "recipients"
+      },
+      {
+        "name": "new Message()",
+        "anchor": "new-message"
+      },
+      {
+        "name": "addDataAttachment(data, uti, filename)",
+        "anchor": "adddataattachmentdata-uti-filename"
+      },
+      {
+        "name": "addFileAttachment(filePath)",
+        "anchor": "addfileattachmentfilepath"
+      },
+      {
+        "name": "addImageAttachment(image)",
+        "anchor": "addimageattachmentimage"
+      },
+      {
+        "name": "send()",
+        "anchor": "send"
+      }
+    ]
+  },
+  {
+    "name": "module",
+    "url": "https://scriptable.app/docs/reference/module/",
+    "status": "Partially Supported",
+    "note": "module.exports, exports внутри CommonJS, имя из библиотеки.",
+    "members": [
+      {
+        "name": "exports",
+        "anchor": "exports"
+      },
+      {
+        "name": "filename",
+        "anchor": "filename"
+      }
+    ]
+  },
+  {
+    "name": "Notification",
+    "url": "https://scriptable.app/docs/reference/notification/",
+    "status": "Partially Supported",
+    "note": "Одноразовые уведомления через WorkManager, список, отмена, каналы, основной URL и разрешения Android. Повторы, произвольные звуки, кнопки, значки и аргументы при открытии недоступны.",
+    "members": [
+      {
+        "name": "actions",
+        "anchor": "actions"
+      },
+      {
+        "name": "badge",
+        "anchor": "badge"
+      },
+      {
+        "name": "body",
+        "anchor": "body"
+      },
+      {
+        "name": "deliveryDate",
+        "anchor": "deliverydate"
+      },
+      {
+        "name": "identifier",
+        "anchor": "identifier"
+      },
+      {
+        "name": "nextTriggerDate",
+        "anchor": "nexttriggerdate"
+      },
+      {
+        "name": "openURL",
+        "anchor": "openurl"
+      },
+      {
+        "name": "preferredContentHeight",
+        "anchor": "preferredcontentheight"
+      },
+      {
+        "name": "scriptName",
+        "anchor": "scriptname"
+      },
+      {
+        "name": "sound",
+        "anchor": "sound"
+      },
+      {
+        "name": "subtitle",
+        "anchor": "subtitle"
+      },
+      {
+        "name": "threadIdentifier",
+        "anchor": "threadidentifier"
+      },
+      {
+        "name": "title",
+        "anchor": "title"
+      },
+      {
+        "name": "userInfo",
+        "anchor": "userinfo"
+      },
+      {
+        "name": "new Notification()",
+        "anchor": "new-notification"
+      },
+      {
+        "name": "addAction(title, url, destructive)",
+        "anchor": "addactiontitle-url-destructive"
+      },
+      {
+        "name": "allDelivered()",
+        "anchor": "alldelivered"
+      },
+      {
+        "name": "allPending()",
+        "anchor": "allpending"
+      },
+      {
+        "name": "current()",
+        "anchor": "current"
+      },
+      {
+        "name": "remove()",
+        "anchor": "remove"
+      },
+      {
+        "name": "removeAllDelivered()",
+        "anchor": "removealldelivered"
+      },
+      {
+        "name": "removeAllPending()",
+        "anchor": "removeallpending"
+      },
+      {
+        "name": "removeDelivered(identifiers)",
+        "anchor": "removedeliveredidentifiers"
+      },
+      {
+        "name": "removePending(identifiers)",
+        "anchor": "removependingidentifiers"
+      },
+      {
+        "name": "resetCurrent()",
+        "anchor": "resetcurrent"
+      },
+      {
+        "name": "schedule()",
+        "anchor": "schedule"
+      },
+      {
+        "name": "setDailyTrigger(hour, minute, repeats)",
+        "anchor": "setdailytriggerhour-minute-repeats"
+      },
+      {
+        "name": "setTriggerDate(date)",
+        "anchor": "settriggerdatedate"
+      },
+      {
+        "name": "setWeeklyTrigger(weekday, hour, minute, repeats)",
+        "anchor": "setweeklytriggerweekday-hour-minute-repeats"
+      }
+    ]
+  },
+  {
+    "name": "Pasteboard",
+    "url": "https://scriptable.app/docs/reference/pasteboard/",
+    "status": "Partially Supported",
+    "note": "Чтение и запись текста при активном приложении. Изображения и фоновый ввод недоступны.",
+    "members": [
+      {
+        "name": "copy(string)",
+        "anchor": "copystring"
+      },
+      {
+        "name": "copyImage(image)",
+        "anchor": "copyimageimage"
+      },
+      {
+        "name": "copyString(string)",
+        "anchor": "copystringstring"
+      },
+      {
+        "name": "paste()",
+        "anchor": "paste"
+      },
+      {
+        "name": "pasteImage()",
+        "anchor": "pasteimage"
+      },
+      {
+        "name": "pasteString()",
+        "anchor": "pastestring"
+      }
+    ]
+  },
+  {
+    "name": "Path",
+    "url": "https://scriptable.app/docs/reference/path/",
+    "status": "Fully Supported",
+    "note": "Линии, фигуры, кривые, перемещение и закрытие подконтура.",
+    "members": [
+      {
+        "name": "new Path()",
+        "anchor": "new-path"
+      },
+      {
+        "name": "addCurve(point, control1, control2)",
+        "anchor": "addcurvepoint-control1-control2"
+      },
+      {
+        "name": "addEllipse(rect)",
+        "anchor": "addellipserect"
+      },
+      {
+        "name": "addLine(point)",
+        "anchor": "addlinepoint"
+      },
+      {
+        "name": "addLines(points)",
+        "anchor": "addlinespoints"
+      },
+      {
+        "name": "addQuadCurve(point, control)",
+        "anchor": "addquadcurvepoint-control"
+      },
+      {
+        "name": "addRect(rect)",
+        "anchor": "addrectrect"
+      },
+      {
+        "name": "addRects(rects)",
+        "anchor": "addrectsrects"
+      },
+      {
+        "name": "addRoundedRect(rect, cornerWidth, cornerHeight)",
+        "anchor": "addroundedrectrect-cornerwidth-cornerheight"
+      },
+      {
+        "name": "closeSubpath()",
+        "anchor": "closesubpath"
+      },
+      {
+        "name": "move(point)",
+        "anchor": "movepoint"
+      }
+    ]
+  },
+  {
+    "name": "Photos",
+    "url": "https://scriptable.app/docs/reference/photos/",
+    "status": "Not Implemented",
+    "note": "Android Photo Picker запланирован.",
+    "members": [
+      {
+        "name": "fromCamera()",
+        "anchor": "fromcamera"
+      },
+      {
+        "name": "fromLibrary()",
+        "anchor": "fromlibrary"
+      },
+      {
+        "name": "latestPhoto()",
+        "anchor": "latestphoto"
+      },
+      {
+        "name": "latestPhotos(count)",
+        "anchor": "latestphotoscount"
+      },
+      {
+        "name": "latestScreenshot()",
+        "anchor": "latestscreenshot"
+      },
+      {
+        "name": "latestScreenshots(count)",
+        "anchor": "latestscreenshotscount"
+      },
+      {
+        "name": "removeLatestPhoto()",
+        "anchor": "removelatestphoto"
+      },
+      {
+        "name": "removeLatestPhotos(count)",
+        "anchor": "removelatestphotoscount"
+      },
+      {
+        "name": "removeLatestScreenshot()",
+        "anchor": "removelatestscreenshot"
+      },
+      {
+        "name": "removeLatestScreenshots(count)",
+        "anchor": "removelatestscreenshotscount"
+      },
+      {
+        "name": "save(image)",
+        "anchor": "saveimage"
+      }
+    ]
+  },
+  {
+    "name": "Point",
+    "url": "https://scriptable.app/docs/reference/point/",
+    "status": "Fully Supported",
+    "note": "Координаты x и y.",
+    "members": [
+      {
+        "name": "x",
+        "anchor": "x"
+      },
+      {
+        "name": "y",
+        "anchor": "y"
+      },
+      {
+        "name": "new Point(x, y)",
+        "anchor": "new-pointx-y"
+      }
+    ]
+  },
+  {
+    "name": "QuickLook",
+    "url": "https://scriptable.app/docs/reference/quicklook/",
+    "status": "Not Implemented",
+    "note": "Программатический предпросмотр файлов запланирован.",
+    "members": [
+      {
+        "name": "present(item, fullscreen)",
+        "anchor": "presentitem-fullscreen"
+      }
+    ]
+  },
+  {
+    "name": "Rect",
+    "url": "https://scriptable.app/docs/reference/rect/",
+    "status": "Fully Supported",
+    "note": "Размеры, начало и рассчитанные границы прямоугольника.",
+    "members": [
+      {
+        "name": "height",
+        "anchor": "height"
+      },
+      {
+        "name": "maxX",
+        "anchor": "maxx"
+      },
+      {
+        "name": "maxY",
+        "anchor": "maxy"
+      },
+      {
+        "name": "minX",
+        "anchor": "minx"
+      },
+      {
+        "name": "minY",
+        "anchor": "miny"
+      },
+      {
+        "name": "origin",
+        "anchor": "origin"
+      },
+      {
+        "name": "size",
+        "anchor": "size"
+      },
+      {
+        "name": "width",
+        "anchor": "width"
+      },
+      {
+        "name": "x",
+        "anchor": "x"
+      },
+      {
+        "name": "y",
+        "anchor": "y"
+      },
+      {
+        "name": "new Rect(x, y, width, height)",
+        "anchor": "new-rectx-y-width-height"
+      }
+    ]
+  },
+  {
+    "name": "RecurrenceRule",
+    "url": "https://scriptable.app/docs/reference/recurrencerule/",
+    "status": "Not Implemented",
+    "note": "Правила повторения календаря запланированы.",
+    "members": [
+      {
+        "name": "complexMonthly(interval, daysOfTheWeek, daysOfTheMonth, setPositions)",
+        "anchor": "complexmonthlyinterval-daysoftheweek-daysofthemonth-setpositions"
+      },
+      {
+        "name": "complexMonthlyEndDate(interval, daysOfTheWeek, daysOfTheMonth, setPositions, endDate)",
+        "anchor": "complexmonthlyenddateinterval-daysoftheweek-daysofthemonth-setpositions-enddate"
+      },
+      {
+        "name": "complexMonthlyOccurrenceCount(interval, daysOfTheWeek, daysOfTheMonth, setPositions, occurrenceCount)",
+        "anchor": "complexmonthlyoccurrencecountinterval-daysoftheweek-daysofthemonth-setpositions-occurrencecount"
+      },
+      {
+        "name": "complexWeekly(interval, daysOfTheWeek, setPositions)",
+        "anchor": "complexweeklyinterval-daysoftheweek-setpositions"
+      },
+      {
+        "name": "complexWeeklyEndDate(interval, daysOfTheWeek, setPositions, endDate)",
+        "anchor": "complexweeklyenddateinterval-daysoftheweek-setpositions-enddate"
+      },
+      {
+        "name": "complexWeeklyOccurrenceCount(interval, daysOfTheWeek, setPositions, occurrenceCount)",
+        "anchor": "complexweeklyoccurrencecountinterval-daysoftheweek-setpositions-occurrencecount"
+      },
+      {
+        "name": "complexYearly(interval, daysOfTheWeek, monthsOfTheYear, weeksOfTheYear, daysOfTheYear, setPositions)",
+        "anchor": "complexyearlyinterval-daysoftheweek-monthsoftheyear-weeksoftheyear-daysoftheyear-setpositions"
+      },
+      {
+        "name": "complexYearlyEndDate(interval, daysOfTheWeek, monthsOfTheYear, weeksOfTheYear, daysOfTheYear, setPositions, endDate)",
+        "anchor": "complexyearlyenddateinterval-daysoftheweek-monthsoftheyear-weeksoftheyear-daysoftheyear-setpositions-enddate"
+      },
+      {
+        "name": "complexYearlyOccurrenceCount(interval, daysOfTheWeek, monthsOfTheYear, weeksOfTheYear, daysOfTheYear, setPositions, occurrenceCount)",
+        "anchor": "complexyearlyoccurrencecountinterval-daysoftheweek-monthsoftheyear-weeksoftheyear-daysoftheyear-setpositions-occurrencecount"
+      },
+      {
+        "name": "daily(interval)",
+        "anchor": "dailyinterval"
+      },
+      {
+        "name": "dailyEndDate(interval, endDate)",
+        "anchor": "dailyenddateinterval-enddate"
+      },
+      {
+        "name": "dailyOccurrenceCount(interval, occurrenceCount)",
+        "anchor": "dailyoccurrencecountinterval-occurrencecount"
+      },
+      {
+        "name": "monthly(interval)",
+        "anchor": "monthlyinterval"
+      },
+      {
+        "name": "monthlyEndDate(interval, endDate)",
+        "anchor": "monthlyenddateinterval-enddate"
+      },
+      {
+        "name": "monthlyOccurrenceCount(interval, occurrenceCount)",
+        "anchor": "monthlyoccurrencecountinterval-occurrencecount"
+      },
+      {
+        "name": "weekly(interval)",
+        "anchor": "weeklyinterval"
+      },
+      {
+        "name": "weeklyEndDate(interval, endDate)",
+        "anchor": "weeklyenddateinterval-enddate"
+      },
+      {
+        "name": "weeklyOccurrenceCount(interval, occurrenceCount)",
+        "anchor": "weeklyoccurrencecountinterval-occurrencecount"
+      },
+      {
+        "name": "yearly(interval)",
+        "anchor": "yearlyinterval"
+      },
+      {
+        "name": "yearlyEndDate(interval, endDate)",
+        "anchor": "yearlyenddateinterval-enddate"
+      },
+      {
+        "name": "yearlyOccurrenceCount(interval, occurrenceCount)",
+        "anchor": "yearlyoccurrencecountinterval-occurrencecount"
+      }
+    ]
+  },
+  {
+    "name": "RelativeDateTimeFormatter",
+    "url": "https://scriptable.app/docs/reference/relativedatetimeformatter/",
+    "status": "Android Alternative",
+    "note": "Числовые и именованные интервалы через Android ICU. Правила округления и переводы могут отличаться.",
+    "members": [
+      {
+        "name": "locale",
+        "anchor": "locale"
+      },
+      {
+        "name": "new RelativeDateTimeFormatter()",
+        "anchor": "new-relativedatetimeformatter"
+      },
+      {
+        "name": "string(date, referenceDate)",
+        "anchor": "stringdate-referencedate"
+      },
+      {
+        "name": "useNamedDateTimeStyle()",
+        "anchor": "usenameddatetimestyle"
+      },
+      {
+        "name": "useNumericDateTimeStyle()",
+        "anchor": "usenumericdatetimestyle"
+      }
+    ]
+  },
+  {
+    "name": "Reminder",
+    "url": "https://scriptable.app/docs/reference/reminder/",
+    "status": "Not Implemented",
+    "note": "Сопоставление с задачами требует отдельного хранилища или интеграции с провайдером.",
+    "members": [
+      {
+        "name": "calendar",
+        "anchor": "calendar"
+      },
+      {
+        "name": "completionDate",
+        "anchor": "completiondate"
+      },
+      {
+        "name": "creationDate",
+        "anchor": "creationdate"
+      },
+      {
+        "name": "dueDate",
+        "anchor": "duedate"
+      },
+      {
+        "name": "dueDateIncludesTime",
+        "anchor": "duedateincludestime"
+      },
+      {
+        "name": "identifier",
+        "anchor": "identifier"
+      },
+      {
+        "name": "isCompleted",
+        "anchor": "iscompleted"
+      },
+      {
+        "name": "isOverdue",
+        "anchor": "isoverdue"
+      },
+      {
+        "name": "notes",
+        "anchor": "notes"
+      },
+      {
+        "name": "priority",
+        "anchor": "priority"
+      },
+      {
+        "name": "title",
+        "anchor": "title"
+      },
+      {
+        "name": "new Reminder()",
+        "anchor": "new-reminder"
+      },
+      {
+        "name": "addRecurrenceRule(recurrenceRule)",
+        "anchor": "addrecurrencerulerecurrencerule"
+      },
+      {
+        "name": "all(calendars)",
+        "anchor": "allcalendars"
+      },
+      {
+        "name": "allCompleted(calendars)",
+        "anchor": "allcompletedcalendars"
+      },
+      {
+        "name": "allDueBetween(startDate, endDate, calendars)",
+        "anchor": "allduebetweenstartdate-enddate-calendars"
+      },
+      {
+        "name": "allDueLastWeek(calendars)",
+        "anchor": "allduelastweekcalendars"
+      },
+      {
+        "name": "allDueNextWeek(calendars)",
+        "anchor": "allduenextweekcalendars"
+      },
+      {
+        "name": "allDueThisWeek(calendars)",
+        "anchor": "allduethisweekcalendars"
+      },
+      {
+        "name": "allDueToday(calendars)",
+        "anchor": "allduetodaycalendars"
+      },
+      {
+        "name": "allDueTomorrow(calendars)",
+        "anchor": "allduetomorrowcalendars"
+      },
+      {
+        "name": "allDueYesterday(calendars)",
+        "anchor": "alldueyesterdaycalendars"
+      },
+      {
+        "name": "allIncomplete(calendars)",
+        "anchor": "allincompletecalendars"
+      },
+      {
+        "name": "completedBetween(startDate, endDate, calendars)",
+        "anchor": "completedbetweenstartdate-enddate-calendars"
+      },
+      {
+        "name": "completedDueBetween(startDate, endDate, calendars)",
+        "anchor": "completedduebetweenstartdate-enddate-calendars"
+      },
+      {
+        "name": "completedDueLastWeek(calendars)",
+        "anchor": "completedduelastweekcalendars"
+      },
+      {
+        "name": "completedDueNextWeek(calendars)",
+        "anchor": "completedduenextweekcalendars"
+      },
+      {
+        "name": "completedDueThisWeek(calendars)",
+        "anchor": "completedduethisweekcalendars"
+      },
+      {
+        "name": "completedDueToday(calendars)",
+        "anchor": "completedduetodaycalendars"
+      },
+      {
+        "name": "completedDueTomorrow(calendars)",
+        "anchor": "completedduetomorrowcalendars"
+      },
+      {
+        "name": "completedDueYesterday(calendars)",
+        "anchor": "completeddueyesterdaycalendars"
+      },
+      {
+        "name": "completedLastWeek(calendars)",
+        "anchor": "completedlastweekcalendars"
+      },
+      {
+        "name": "completedThisWeek(calendars)",
+        "anchor": "completedthisweekcalendars"
+      },
+      {
+        "name": "completedToday(calendars)",
+        "anchor": "completedtodaycalendars"
+      },
+      {
+        "name": "incompleteDueBetween(startDate, endDate, calendars)",
+        "anchor": "incompleteduebetweenstartdate-enddate-calendars"
+      },
+      {
+        "name": "incompleteDueLastWeek(calendars)",
+        "anchor": "incompleteduelastweekcalendars"
+      },
+      {
+        "name": "incompleteDueNextWeek(calendars)",
+        "anchor": "incompleteduenextweekcalendars"
+      },
+      {
+        "name": "incompleteDueThisWeek(calendars)",
+        "anchor": "incompleteduethisweekcalendars"
+      },
+      {
+        "name": "incompleteDueToday(calendars)",
+        "anchor": "incompleteduetodaycalendars"
+      },
+      {
+        "name": "incompleteDueTomorrow(calendars)",
+        "anchor": "incompleteduetomorrowcalendars"
+      },
+      {
+        "name": "incompleteDueYesterday(calendars)",
+        "anchor": "incompletedueyesterdaycalendars"
+      },
+      {
+        "name": "remove()",
+        "anchor": "remove"
+      },
+      {
+        "name": "removeAllRecurrenceRules()",
+        "anchor": "removeallrecurrencerules"
+      },
+      {
+        "name": "save()",
+        "anchor": "save"
+      },
+      {
+        "name": "scheduled(calendars)",
+        "anchor": "scheduledcalendars"
+      }
+    ]
+  },
+  {
+    "name": "Request",
+    "url": "https://scriptable.app/docs/reference/request/",
+    "status": "Partially Supported",
+    "note": "HTTPS с TLS, заголовки, методы, тело, тайм-аут, load, loadString, loadJSON, loadImage, метаданные. HTTP, multipart и onRedirect недоступны.",
+    "members": [
+      {
+        "name": "allowInsecureRequest",
+        "anchor": "allowinsecurerequest"
+      },
+      {
+        "name": "body",
+        "anchor": "body"
+      },
+      {
+        "name": "headers",
+        "anchor": "headers"
+      },
+      {
+        "name": "method",
+        "anchor": "method"
+      },
+      {
+        "name": "onRedirect",
+        "anchor": "onredirect"
+      },
+      {
+        "name": "response",
+        "anchor": "response"
+      },
+      {
+        "name": "timeoutInterval",
+        "anchor": "timeoutinterval"
+      },
+      {
+        "name": "url",
+        "anchor": "url"
+      },
+      {
+        "name": "new Request(url)",
+        "anchor": "new-requesturl"
+      },
+      {
+        "name": "addFileDataToMultipart(data, mimeType, name, filename)",
+        "anchor": "addfiledatatomultipartdata-mimetype-name-filename"
+      },
+      {
+        "name": "addFileToMultipart(filePath, name, filename)",
+        "anchor": "addfiletomultipartfilepath-name-filename"
+      },
+      {
+        "name": "addImageToMultipart(image, name, filename)",
+        "anchor": "addimagetomultipartimage-name-filename"
+      },
+      {
+        "name": "addParameterToMultipart(name, value)",
+        "anchor": "addparametertomultipartname-value"
+      },
+      {
+        "name": "load()",
+        "anchor": "load"
+      },
+      {
+        "name": "loadImage()",
+        "anchor": "loadimage"
+      },
+      {
+        "name": "loadJSON()",
+        "anchor": "loadjson"
+      },
+      {
+        "name": "loadString()",
+        "anchor": "loadstring"
+      }
+    ]
+  },
+  {
+    "name": "Safari",
+    "url": "https://scriptable.app/docs/reference/safari/",
+    "status": "Android Alternative",
+    "note": "Открытие Android URI или HTTPS-страницы во встроенном WebView.",
+    "members": [
+      {
+        "name": "open(url)",
+        "anchor": "openurl"
+      },
+      {
+        "name": "openInApp(url, fullscreen)",
+        "anchor": "openinappurl-fullscreen"
+      }
+    ]
+  },
+  {
+    "name": "Script",
+    "url": "https://scriptable.app/docs/reference/script/",
+    "status": "Partially Supported",
+    "note": "name, complete, setWidget и setShortcutOutput. Возвращённое значение доступно в приложении. Apple Shortcuts отсутствует.",
+    "members": [
+      {
+        "name": "complete()",
+        "anchor": "complete"
+      },
+      {
+        "name": "name()",
+        "anchor": "name"
+      },
+      {
+        "name": "setShortcutOutput(value)",
+        "anchor": "setshortcutoutputvalue"
+      },
+      {
+        "name": "setWidget(widget)",
+        "anchor": "setwidgetwidget"
+      }
+    ]
+  },
+  {
+    "name": "SFSymbol",
+    "url": "https://scriptable.app/docs/reference/sfsymbol/",
+    "status": "Android Alternative",
+    "note": "Небольшой словарь приблизительных символов, размеры и веса. Библиотека SF Symbols Apple не нужна.",
+    "members": [
+      {
+        "name": "image",
+        "anchor": "image"
+      },
+      {
+        "name": "applyBlackWeight()",
+        "anchor": "applyblackweight"
+      },
+      {
+        "name": "applyBoldWeight()",
+        "anchor": "applyboldweight"
+      },
+      {
+        "name": "applyFont(font)",
+        "anchor": "applyfontfont"
+      },
+      {
+        "name": "applyHeavyWeight()",
+        "anchor": "applyheavyweight"
+      },
+      {
+        "name": "applyLightWeight()",
+        "anchor": "applylightweight"
+      },
+      {
+        "name": "applyMediumWeight()",
+        "anchor": "applymediumweight"
+      },
+      {
+        "name": "applyRegularWeight()",
+        "anchor": "applyregularweight"
+      },
+      {
+        "name": "applySemiboldWeight()",
+        "anchor": "applysemiboldweight"
+      },
+      {
+        "name": "applyThinWeight()",
+        "anchor": "applythinweight"
+      },
+      {
+        "name": "applyUltraLightWeight()",
+        "anchor": "applyultralightweight"
+      },
+      {
+        "name": "named(symbolName)",
+        "anchor": "namedsymbolname"
+      }
+    ]
+  },
+  {
+    "name": "ShareSheet",
+    "url": "https://scriptable.app/docs/reference/sharesheet/",
+    "status": "Android Alternative",
+    "note": "Системное меню отправки текста и URL. Изображения и файлы из этого API недоступны.",
+    "members": [
+      {
+        "name": "present(activityItems)",
+        "anchor": "presentactivityitems"
+      }
+    ]
+  },
+  {
+    "name": "Size",
+    "url": "https://scriptable.app/docs/reference/size/",
+    "status": "Fully Supported",
+    "note": "width и height.",
+    "members": [
+      {
+        "name": "height",
+        "anchor": "height"
+      },
+      {
+        "name": "width",
+        "anchor": "width"
+      },
+      {
+        "name": "new Size(width, height)",
+        "anchor": "new-sizewidth-height"
+      }
+    ]
+  },
+  {
+    "name": "Speech",
+    "url": "https://scriptable.app/docs/reference/speech/",
+    "status": "Not Implemented",
+    "note": "Android TextToSpeech запланирован.",
+    "members": [
+      {
+        "name": "speak(text)",
+        "anchor": "speaktext"
+      }
+    ]
+  },
+  {
+    "name": "TextField",
+    "url": "https://scriptable.app/docs/reference/textfield/",
+    "status": "Android Alternative",
+    "note": "Текст, подсказка, пароль, типы клавиатур, выравнивание и внешний вид поля внутри Alert.",
+    "members": [
+      {
+        "name": "font",
+        "anchor": "font"
+      },
+      {
+        "name": "isSecure",
+        "anchor": "issecure"
+      },
+      {
+        "name": "placeholder",
+        "anchor": "placeholder"
+      },
+      {
+        "name": "text",
+        "anchor": "text"
+      },
+      {
+        "name": "textColor",
+        "anchor": "textcolor"
+      },
+      {
+        "name": "centerAlignText()",
+        "anchor": "centeraligntext"
+      },
+      {
+        "name": "leftAlignText()",
+        "anchor": "leftaligntext"
+      },
+      {
+        "name": "rightAlignText()",
+        "anchor": "rightaligntext"
+      },
+      {
+        "name": "setDecimalPadKeyboard()",
+        "anchor": "setdecimalpadkeyboard"
+      },
+      {
+        "name": "setDefaultKeyboard()",
+        "anchor": "setdefaultkeyboard"
+      },
+      {
+        "name": "setEmailAddressKeyboard()",
+        "anchor": "setemailaddresskeyboard"
+      },
+      {
+        "name": "setNumberPadKeyboard()",
+        "anchor": "setnumberpadkeyboard"
+      },
+      {
+        "name": "setNumbersAndPunctuationKeyboard()",
+        "anchor": "setnumbersandpunctuationkeyboard"
+      },
+      {
+        "name": "setPhonePadKeyboard()",
+        "anchor": "setphonepadkeyboard"
+      },
+      {
+        "name": "setTwitterKeyboard()",
+        "anchor": "settwitterkeyboard"
+      },
+      {
+        "name": "setURLKeyboard()",
+        "anchor": "seturlkeyboard"
+      },
+      {
+        "name": "setWebSearchKeyboard()",
+        "anchor": "setwebsearchkeyboard"
+      }
+    ]
+  },
+  {
+    "name": "Timer",
+    "url": "https://scriptable.app/docs/reference/timer/",
+    "status": "Fully Supported",
+    "note": "Одноразовые и повторяемые таймеры, миллисекунды, остановка. Таймеры живут в пределах выполнения скрипта.",
+    "members": [
+      {
+        "name": "repeats",
+        "anchor": "repeats"
+      },
+      {
+        "name": "timeInterval",
+        "anchor": "timeinterval"
+      },
+      {
+        "name": "new Timer()",
+        "anchor": "new-timer"
+      },
+      {
+        "name": "invalidate()",
+        "anchor": "invalidate"
+      },
+      {
+        "name": "schedule(callback)",
+        "anchor": "schedulecallback"
+      },
+      {
+        "name": "schedule(timeInterval, repeats, callback)",
+        "anchor": "scheduletimeinterval-repeats-callback"
+      }
+    ]
+  },
+  {
+    "name": "UITable",
+    "url": "https://scriptable.app/docs/reference/uitable/",
+    "status": "Not Implemented",
+    "note": "Интерактивный экран таблицы запланирован.",
+    "members": [
+      {
+        "name": "showSeparators",
+        "anchor": "showseparators"
+      },
+      {
+        "name": "new UITable()",
+        "anchor": "new-uitable"
+      },
+      {
+        "name": "addRow(row)",
+        "anchor": "addrowrow"
+      },
+      {
+        "name": "present(fullscreen)",
+        "anchor": "presentfullscreen"
+      },
+      {
+        "name": "reload()",
+        "anchor": "reload"
+      },
+      {
+        "name": "removeAllRows()",
+        "anchor": "removeallrows"
+      },
+      {
+        "name": "removeRow(row)",
+        "anchor": "removerowrow"
+      }
+    ]
+  },
+  {
+    "name": "UITableCell",
+    "url": "https://scriptable.app/docs/reference/uitablecell/",
+    "status": "Not Implemented",
+    "note": "Ячейки таблицы запланированы.",
+    "members": [
+      {
+        "name": "dismissOnTap",
+        "anchor": "dismissontap"
+      },
+      {
+        "name": "onTap",
+        "anchor": "ontap"
+      },
+      {
+        "name": "subtitleColor",
+        "anchor": "subtitlecolor"
+      },
+      {
+        "name": "subtitleFont",
+        "anchor": "subtitlefont"
+      },
+      {
+        "name": "titleColor",
+        "anchor": "titlecolor"
+      },
+      {
+        "name": "titleFont",
+        "anchor": "titlefont"
+      },
+      {
+        "name": "widthWeight",
+        "anchor": "widthweight"
+      },
+      {
+        "name": "button(title)",
+        "anchor": "buttontitle"
+      },
+      {
+        "name": "centerAligned()",
+        "anchor": "centeraligned"
+      },
+      {
+        "name": "image(image)",
+        "anchor": "imageimage"
+      },
+      {
+        "name": "imageAtURL(url)",
+        "anchor": "imageaturlurl"
+      },
+      {
+        "name": "leftAligned()",
+        "anchor": "leftaligned"
+      },
+      {
+        "name": "rightAligned()",
+        "anchor": "rightaligned"
+      },
+      {
+        "name": "text(title, subtitle)",
+        "anchor": "texttitle-subtitle"
+      }
+    ]
+  },
+  {
+    "name": "UITableRow",
+    "url": "https://scriptable.app/docs/reference/uitablerow/",
+    "status": "Not Implemented",
+    "note": "Строки таблицы запланированы.",
+    "members": [
+      {
+        "name": "backgroundColor",
+        "anchor": "backgroundcolor"
+      },
+      {
+        "name": "cellSpacing",
+        "anchor": "cellspacing"
+      },
+      {
+        "name": "dismissOnSelect",
+        "anchor": "dismissonselect"
+      },
+      {
+        "name": "height",
+        "anchor": "height"
+      },
+      {
+        "name": "isHeader",
+        "anchor": "isheader"
+      },
+      {
+        "name": "onSelect",
+        "anchor": "onselect"
+      },
+      {
+        "name": "new UITableRow()",
+        "anchor": "new-uitablerow"
+      },
+      {
+        "name": "addButton(title)",
+        "anchor": "addbuttontitle"
+      },
+      {
+        "name": "addCell(cell)",
+        "anchor": "addcellcell"
+      },
+      {
+        "name": "addImage(image)",
+        "anchor": "addimageimage"
+      },
+      {
+        "name": "addImageAtURL(url)",
+        "anchor": "addimageaturlurl"
+      },
+      {
+        "name": "addText(title, subtitle)",
+        "anchor": "addtexttitle-subtitle"
+      }
+    ]
+  },
+  {
+    "name": "URLScheme",
+    "url": "https://scriptable.app/docs/reference/urlscheme/",
+    "status": "Android Alternative",
+    "note": "scriptbench://run, открытие редактора/свойств, чтение параметров. Внешний запуск подтверждается в приложении. Поддержано преобразование ссылки виджета scriptable:///run.",
+    "members": [
+      {
+        "name": "allParameters()",
+        "anchor": "allparameters"
+      },
+      {
+        "name": "forOpeningScript()",
+        "anchor": "foropeningscript"
+      },
+      {
+        "name": "forOpeningScriptSettings()",
+        "anchor": "foropeningscriptsettings"
+      },
+      {
+        "name": "forRunningScript()",
+        "anchor": "forrunningscript"
+      },
+      {
+        "name": "parameter(name)",
+        "anchor": "parametername"
+      }
+    ]
+  },
+  {
+    "name": "UUID",
+    "url": "https://scriptable.app/docs/reference/uuid/",
+    "status": "Fully Supported",
+    "note": "UUID.string() создаёт случайный UUID.",
+    "members": [
+      {
+        "name": "string()",
+        "anchor": "string"
+      }
+    ]
+  },
+  {
+    "name": "WebView",
+    "url": "https://scriptable.app/docs/reference/webview/",
+    "status": "Not Implemented",
+    "note": "Совместимый объект WebView для скриптов запланирован. Встроенный браузер Safari работает отдельно.",
+    "members": [
+      {
+        "name": "shouldAllowRequest",
+        "anchor": "shouldallowrequest"
+      },
+      {
+        "name": "new WebView()",
+        "anchor": "new-webview"
+      },
+      {
+        "name": "evaluateJavaScript(javaScript, useCallback)",
+        "anchor": "evaluatejavascriptjavascript-usecallback"
+      },
+      {
+        "name": "getHTML()",
+        "anchor": "gethtml"
+      },
+      {
+        "name": "loadFile(fileURL, preferredSize, fullscreen)",
+        "anchor": "loadfilefileurl-preferredsize-fullscreen"
+      },
+      {
+        "name": "loadFile(fileURL)",
+        "anchor": "loadfilefileurl"
+      },
+      {
+        "name": "loadHTML(html, baseURL, preferredSize, fullscreen)",
+        "anchor": "loadhtmlhtml-baseurl-preferredsize-fullscreen"
+      },
+      {
+        "name": "loadHTML(html, baseURL)",
+        "anchor": "loadhtmlhtml-baseurl"
+      },
+      {
+        "name": "loadRequest(request)",
+        "anchor": "loadrequestrequest"
+      },
+      {
+        "name": "loadURL(url, preferredSize, fullscreen)",
+        "anchor": "loadurlurl-preferredsize-fullscreen"
+      },
+      {
+        "name": "loadURL(url)",
+        "anchor": "loadurlurl"
+      },
+      {
+        "name": "present(fullscreen)",
+        "anchor": "presentfullscreen"
+      },
+      {
+        "name": "waitForLoad()",
+        "anchor": "waitforload"
+      }
+    ]
+  },
+  {
+    "name": "WidgetDate",
+    "url": "https://scriptable.app/docs/reference/widgetdate/",
+    "status": "Partially Supported",
+    "note": "Дата, время, относительный формат, смещение и таймер. Значения времени перерисовываются при обновлении виджета.",
+    "members": [
+      {
+        "name": "date",
+        "anchor": "date"
+      },
+      {
+        "name": "font",
+        "anchor": "font"
+      },
+      {
+        "name": "lineLimit",
+        "anchor": "linelimit"
+      },
+      {
+        "name": "minimumScaleFactor",
+        "anchor": "minimumscalefactor"
+      },
+      {
+        "name": "shadowColor",
+        "anchor": "shadowcolor"
+      },
+      {
+        "name": "shadowOffset",
+        "anchor": "shadowoffset"
+      },
+      {
+        "name": "shadowRadius",
+        "anchor": "shadowradius"
+      },
+      {
+        "name": "textColor",
+        "anchor": "textcolor"
+      },
+      {
+        "name": "textOpacity",
+        "anchor": "textopacity"
+      },
+      {
+        "name": "url",
+        "anchor": "url"
+      },
+      {
+        "name": "applyDateStyle()",
+        "anchor": "applydatestyle"
+      },
+      {
+        "name": "applyOffsetStyle()",
+        "anchor": "applyoffsetstyle"
+      },
+      {
+        "name": "applyRelativeStyle()",
+        "anchor": "applyrelativestyle"
+      },
+      {
+        "name": "applyTimerStyle()",
+        "anchor": "applytimerstyle"
+      },
+      {
+        "name": "applyTimeStyle()",
+        "anchor": "applytimestyle"
+      },
+      {
+        "name": "centerAlignText()",
+        "anchor": "centeraligntext"
+      },
+      {
+        "name": "leftAlignText()",
+        "anchor": "leftaligntext"
+      },
+      {
+        "name": "rightAlignText()",
+        "anchor": "rightaligntext"
+      }
+    ]
+  },
+  {
+    "name": "WidgetImage",
+    "url": "https://scriptable.app/docs/reference/widgetimage/",
+    "status": "Partially Supported",
+    "note": "Размер, прозрачность, тонирование, скругление, рамка, подгонка/заполнение и URL. containerRelativeShape и особая семантика resizable отсутствуют.",
+    "members": [
+      {
+        "name": "borderColor",
+        "anchor": "bordercolor"
+      },
+      {
+        "name": "borderWidth",
+        "anchor": "borderwidth"
+      },
+      {
+        "name": "containerRelativeShape",
+        "anchor": "containerrelativeshape"
+      },
+      {
+        "name": "cornerRadius",
+        "anchor": "cornerradius"
+      },
+      {
+        "name": "image",
+        "anchor": "image"
+      },
+      {
+        "name": "imageOpacity",
+        "anchor": "imageopacity"
+      },
+      {
+        "name": "imageSize",
+        "anchor": "imagesize"
+      },
+      {
+        "name": "resizable",
+        "anchor": "resizable"
+      },
+      {
+        "name": "tintColor",
+        "anchor": "tintcolor"
+      },
+      {
+        "name": "url",
+        "anchor": "url"
+      },
+      {
+        "name": "applyFillingContentMode()",
+        "anchor": "applyfillingcontentmode"
+      },
+      {
+        "name": "applyFittingContentMode()",
+        "anchor": "applyfittingcontentmode"
+      },
+      {
+        "name": "centerAlignImage()",
+        "anchor": "centeralignimage"
+      },
+      {
+        "name": "leftAlignImage()",
+        "anchor": "leftalignimage"
+      },
+      {
+        "name": "rightAlignImage()",
+        "anchor": "rightalignimage"
+      }
+    ]
+  },
+  {
+    "name": "WidgetSpacer",
+    "url": "https://scriptable.app/docs/reference/widgetspacer/",
+    "status": "Fully Supported",
+    "note": "Фиксированный размер или распределение свободного места в стеке.",
+    "members": [
+      {
+        "name": "length",
+        "anchor": "length"
+      }
+    ]
+  },
+  {
+    "name": "WidgetStack",
+    "url": "https://scriptable.app/docs/reference/widgetstack/",
+    "status": "Partially Supported",
+    "note": "Вертикальная и горизонтальная компоновка, вложенные узлы, выравнивание, фон, рамка, отступы, промежутки и URL. Системные кнопки, переключатели, индикаторы и setAction() недоступны.",
+    "members": [
+      {
+        "name": "backgroundColor",
+        "anchor": "backgroundcolor"
+      },
+      {
+        "name": "backgroundGradient",
+        "anchor": "backgroundgradient"
+      },
+      {
+        "name": "backgroundImage",
+        "anchor": "backgroundimage"
+      },
+      {
+        "name": "borderColor",
+        "anchor": "bordercolor"
+      },
+      {
+        "name": "borderWidth",
+        "anchor": "borderwidth"
+      },
+      {
+        "name": "cornerRadius",
+        "anchor": "cornerradius"
+      },
+      {
+        "name": "size",
+        "anchor": "size"
+      },
+      {
+        "name": "spacing",
+        "anchor": "spacing"
+      },
+      {
+        "name": "url",
+        "anchor": "url"
+      },
+      {
+        "name": "addDate(date)",
+        "anchor": "adddatedate"
+      },
+      {
+        "name": "addImage(image)",
+        "anchor": "addimageimage"
+      },
+      {
+        "name": "addSpacer(length)",
+        "anchor": "addspacerlength"
+      },
+      {
+        "name": "addStack()",
+        "anchor": "addstack"
+      },
+      {
+        "name": "addProgress(value, options)",
+        "anchor": "addprogressvalue-options"
+      },
+      {
+        "name": "addButton(title, options)",
+        "anchor": "addbuttontitle-options"
+      },
+      {
+        "name": "addRefreshButton(title)",
+        "anchor": "addrefreshbuttontitle"
+      },
+      {
+        "name": "addToggle(title, isOn, options)",
+        "anchor": "addtoggletitle-ison-options"
+      },
+      {
+        "name": "setAction(title, options)",
+        "anchor": "setactiontitle-options"
+      },
+      {
+        "name": "addText(text)",
+        "anchor": "addtexttext"
+      },
+      {
+        "name": "bottomAlignContent()",
+        "anchor": "bottomaligncontent"
+      },
+      {
+        "name": "centerAlignContent()",
+        "anchor": "centeraligncontent"
+      },
+      {
+        "name": "layoutHorizontally()",
+        "anchor": "layouthorizontally"
+      },
+      {
+        "name": "layoutVertically()",
+        "anchor": "layoutvertically"
+      },
+      {
+        "name": "setPadding(top, leading, bottom, trailing)",
+        "anchor": "setpaddingtop-leading-bottom-trailing"
+      },
+      {
+        "name": "topAlignContent()",
+        "anchor": "topaligncontent"
+      },
+      {
+        "name": "useDefaultPadding()",
+        "anchor": "usedefaultpadding"
+      }
+    ]
+  },
+  {
+    "name": "WidgetText",
+    "url": "https://scriptable.app/docs/reference/widgettext/",
+    "status": "Android Alternative",
+    "note": "Текст, тень, шрифт, цвет, прозрачность, предел строк, выравнивание, минимальный масштаб и URL посредством Android StaticLayout.",
+    "members": [
+      {
+        "name": "font",
+        "anchor": "font"
+      },
+      {
+        "name": "lineLimit",
+        "anchor": "linelimit"
+      },
+      {
+        "name": "minimumScaleFactor",
+        "anchor": "minimumscalefactor"
+      },
+      {
+        "name": "shadowColor",
+        "anchor": "shadowcolor"
+      },
+      {
+        "name": "shadowOffset",
+        "anchor": "shadowoffset"
+      },
+      {
+        "name": "shadowRadius",
+        "anchor": "shadowradius"
+      },
+      {
+        "name": "text",
+        "anchor": "text"
+      },
+      {
+        "name": "textColor",
+        "anchor": "textcolor"
+      },
+      {
+        "name": "textOpacity",
+        "anchor": "textopacity"
+      },
+      {
+        "name": "url",
+        "anchor": "url"
+      },
+      {
+        "name": "centerAlignText()",
+        "anchor": "centeraligntext"
+      },
+      {
+        "name": "leftAlignText()",
+        "anchor": "leftaligntext"
+      },
+      {
+        "name": "rightAlignText()",
+        "anchor": "rightaligntext"
+      }
+    ]
+  },
+  {
+    "name": "XMLParser",
+    "url": "https://scriptable.app/docs/reference/xmlparser/",
+    "status": "Partially Supported",
+    "note": "События документа, тегов, атрибутов, текста и ошибок. Обработка выполняется для ограниченного размера XML. DTD отклоняются.",
+    "members": [
+      {
+        "name": "didEndDocument",
+        "anchor": "didenddocument"
+      },
+      {
+        "name": "didEndElement",
+        "anchor": "didendelement"
+      },
+      {
+        "name": "didStartDocument",
+        "anchor": "didstartdocument"
+      },
+      {
+        "name": "didStartElement",
+        "anchor": "didstartelement"
+      },
+      {
+        "name": "foundCharacters",
+        "anchor": "foundcharacters"
+      },
+      {
+        "name": "parseErrorOccurred",
+        "anchor": "parseerroroccurred"
+      },
+      {
+        "name": "string",
+        "anchor": "string"
+      },
+      {
+        "name": "new XMLParser(string)",
+        "anchor": "new-xmlparserstring"
+      },
+      {
+        "name": "parse()",
+        "anchor": "parse"
+      }
+    ]
+  }
+]

@@ -1,0 +1,13 @@
+const prompt = new Alert();
+prompt.title = "Save a note";
+prompt.addTextField("Note");
+prompt.addAction("Save");
+prompt.addCancelAction("Cancel");
+if (await prompt.presentAlert() < 0) return;
+const text = prompt.textFieldValue(0).trim();
+if (!text) throw new Error("The note is empty.");
+const files = FileManager.local();
+const path = files.joinPath(files.documentsDirectory(), "notes.txt");
+const previous = files.readString(path) ?? "";
+files.writeString(path, previous + new Date().toISOString() + "  " + text + "\n");
+console.log("Saved to " + path);
