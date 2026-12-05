@@ -35,6 +35,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -61,7 +62,7 @@ class MainActivity : ComponentActivity(), ScriptUi {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        incoming.value = intent
+        if (savedInstanceState == null) incoming.value = intent
         setContent { StudioApp(model, this, incoming) }
     }
 
@@ -74,6 +75,11 @@ class MainActivity : ComponentActivity(), ScriptUi {
     override fun onStop() {
         model.flush()
         super.onStop()
+    }
+
+    override fun onDestroy() {
+        model.stop()
+        super.onDestroy()
     }
 
     override fun open(url: String) {
@@ -200,10 +206,10 @@ private fun StudioApp(model: StudioModel, activity: MainActivity, incoming: Muta
     val osDark = androidx.compose.foundation.isSystemInDarkTheme()
     var theme by remember { mutableStateOf(model.prefs.string("theme", "system")) }
     var language by remember { mutableStateOf(model.prefs.string("language", "system")) }
-    var tab by remember { mutableIntStateOf(0) }
+    var tab by rememberSaveable { mutableIntStateOf(0) }
     var external by remember { mutableStateOf<ExternalRun?>(null) }
-    var sharedUrl by remember { mutableStateOf<String?>(null) }
-    var exporting by remember { mutableStateOf<ScriptEntry?>(null) }
+    var sharedUrl by rememberSaveable { mutableStateOf<String?>(null) }
+    var exportingId by rememberSaveable { mutableStateOf<String?>(null) }
     val dark = theme == "dark" || theme == "system" && osDark
     val russian = language == "ru" || language == "system" && Locale.getDefault().language == "ru"
 
@@ -219,12 +225,12 @@ private fun StudioApp(model: StudioModel, activity: MainActivity, incoming: Muta
         if (uri != null) model.export(uri, null)
     }
     val exportScript = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/javascript")) { uri ->
-        val script = exporting
-        if (uri != null && script != null) model.export(uri, script)
-        exporting = null
+        model.finishScriptExport(uri, exportingId)
+        exportingId = null
     }
     val export: (ScriptEntry) -> Unit = {
-        exporting = it
+        model.prepareScriptExport(it)
+        exportingId = it.id
         exportScript.launch(it.title.removeSuffix(".js").replace('/', '_') + ".js")
     }
 
@@ -232,7 +238,7 @@ private fun StudioApp(model: StudioModel, activity: MainActivity, incoming: Muta
         val intent = signal ?: return@LaunchedEffect
         if (intent.action == Intent.ACTION_SEND) {
             @Suppress("DEPRECATION")
-            val stream = intent.getParcelableExtra<Uri>(Intent.EXTRA_STREAM)
+            val stream = runCatching { intent.getParcelableExtra<android.os.Parcelable>(Intent.EXTRA_STREAM) as? Uri }.getOrNull()
             val text = intent.getCharSequenceExtra(Intent.EXTRA_TEXT)?.toString()
             if (stream?.scheme == "content") model.importDocument(stream)
             else if (!text.isNullOrBlank()) {

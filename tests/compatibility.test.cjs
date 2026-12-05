@@ -33,6 +33,7 @@ function createEnvironment(options = {}, httpReply = {answer: 42}) {
         const data = args[2];
         if (method === "http") {
           if (data[0].url.includes("unreachable")) replies.push([id, false, "TLS error"]);
+          else if (typeof httpReply === "function") replies.push([id, true, httpReply(data[0])]);
           else replies.push([id, true, { body: Buffer.from(JSON.stringify(httpReply)).toString("base64"),
             response: { statusCode: 200, headers: { "content-type": "application/json" } } }]);
         } else if (method === "ui.alert") {
@@ -53,7 +54,11 @@ function createEnvironment(options = {}, httpReply = {answer: 42}) {
         return null;
       }
       case "data.encode": return Buffer.from(value).toString("base64");
-      case "data.decode": return Buffer.from(value, "base64").toString("utf8");
+      case "data.decode": {
+        try {
+          return new TextDecoder(extra || "utf-8", {fatal: true, ignoreBOM: true}).decode(Buffer.from(value, "base64"));
+        } catch { return null; }
+      }
       case "data.validate": return /^[A-Za-z0-9+/]+={0,2}$/.test(value) ? value : null;
       case "data.fromBytes": return Buffer.from(value).toString("base64");
       case "data.bytes": return [...Buffer.from(value, "base64")];
@@ -342,4 +347,21 @@ test("Finance gallery uses currency defaults for an empty widget parameter", asy
   const invalid = createEnvironment({arguments: {widgetParameter: "USD,USD"}});
   assert.match((await invalid.run(script)).error, /different ISO currency codes/);
   assert.equal(invalid.calls.some(([operation]) => operation === "async"), false);
+});
+
+test("Request decodes a declared charset and reads JSON with a UTF-8 BOM", async () => {
+  const env = createEnvironment({}, ({url}) => {
+    const cyrillic = url.endsWith("/text");
+    return {
+      body: (cyrillic ? Buffer.from([0xcf, 0xf0, 0xe8, 0xe2, 0xe5, 0xf2])
+        : Buffer.from('\uFEFF{"answer":42}')).toString("base64"),
+      response: {statusCode: 200, textEncodingName: cyrillic ? "windows-1251" : "UTF-8"}
+    };
+  });
+  const result = await env.run(`
+    const text = await new Request("https://example.test/text").loadString();
+    const json = await new Request("https://example.test/json").loadJSON();
+    return [text, json.answer];
+  `);
+  assert.deepEqual(result.returned, ["Привет", 42]);
 });

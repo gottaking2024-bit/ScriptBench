@@ -23,6 +23,7 @@ import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
+import androidx.work.await
 import androidx.work.workDataOf
 import dev.scriptbench.runtime.QuickEngine
 import dev.scriptbench.runtime.ScriptInput
@@ -34,6 +35,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import org.json.JSONObject
 import org.json.JSONArray
 import java.io.File
@@ -129,18 +132,22 @@ object Automation {
         return manager.requestPinShortcut(shortcut, null)
     }
 
-    fun schedule(context: Context, script: ScriptEntry, minutes: Int, charging: Boolean, parameter: String) {
+    suspend fun schedule(context: Context, script: ScriptEntry, minutes: Int, charging: Boolean, parameter: String) {
         require(minutes in 15..10080)
         check(script.reviewed && script.permits(Capability.Automation)) { "Enable automation permission first" }
         val work = PeriodicWorkRequestBuilder<ScheduledScript>(minutes.toLong(), TimeUnit.MINUTES)
             .setConstraints(Constraints.Builder().setRequiresCharging(charging).build())
             .setInputData(workDataOf("script" to script.id, "parameter" to parameter.take(1000))).build()
-        WorkManager.getInstance(context).enqueueUniquePeriodicWork("script.${script.id}", ExistingPeriodicWorkPolicy.UPDATE, work)
-        Preferences(context).int("schedule.${script.id}", minutes)
+        WorkManager.getInstance(context).enqueueUniquePeriodicWork("script.${script.id}", ExistingPeriodicWorkPolicy.UPDATE, work).await()
+        Preferences(context).apply {
+            int("schedule.${script.id}", minutes)
+            text("schedule.${script.id}.parameter", parameter.take(1000))
+            bool("schedule.${script.id}.charging", charging)
+        }
     }
 
-    fun cancel(context: Context, id: String) {
-        WorkManager.getInstance(context).cancelUniqueWork("script.$id")
+    suspend fun cancel(context: Context, id: String) {
+        WorkManager.getInstance(context).cancelUniqueWork("script.$id").await()
         Preferences(context).int("schedule.$id", 0)
     }
 }
@@ -207,14 +214,24 @@ class ScriptWidgetProvider : AppWidgetProvider() {
 object WidgetWork {
     fun image(context: Context, id: Int) = File(context.cacheDir, "widgets/$id.png")
 
-    fun enqueue(context: Context, id: Int, force: Boolean) {
+    fun enqueue(context: Context, id: Int, force: Boolean, discardCache: Boolean = false) {
         val manager = WorkManager.getInstance(context)
-        val request = OneTimeWorkRequestBuilder<RefreshWidget>().setInputData(workDataOf("id" to id, "force" to force)).build()
+        val request = OneTimeWorkRequestBuilder<RefreshWidget>()
+            .setInputData(workDataOf("id" to id, "force" to force, "discardCache" to discardCache)).build()
         manager.enqueueUniqueWork("widget.$id", if (force) ExistingWorkPolicy.REPLACE else ExistingWorkPolicy.KEEP, request)
         val minutes = Preferences(context).number("widget.minutes", 30).coerceIn(15, 720)
         val periodic = PeriodicWorkRequestBuilder<RefreshWidget>(minutes.toLong(), TimeUnit.MINUTES)
             .setInitialDelay(minutes.toLong(), TimeUnit.MINUTES).setInputData(workDataOf("id" to id)).build()
         manager.enqueueUniquePeriodicWork("widget.periodic.$id", ExistingPeriodicWorkPolicy.KEEP, periodic)
+    }
+
+    fun refreshScript(context: Context, scriptId: String, discardCache: Boolean = false) {
+        val manager = AppWidgetManager.getInstance(context)
+        val preferences = Preferences(context)
+        val provider = ComponentName(context, ScriptWidgetProvider::class.java)
+        for (id in manager.getAppWidgetIds(provider)) {
+            if (preferences.widget(id)?.script == scriptId) enqueue(context, id, true, discardCache)
+        }
     }
 
     fun reschedule(context: Context) {
@@ -284,23 +301,27 @@ object WidgetWork {
 
     fun hitGrid(width: Int, height: Int, links: List<WidgetLink>): JSONArray = JSONArray().apply {
         if (links.isEmpty()) return@apply
+        val destinations = links.mapNotNull { link -> safeExternalUri(link.url)?.let { link.rectangle to it } }
         val w = width.toFloat() / GRID
         val h = height.toFloat() / GRID
         for (row in 0 until GRID) for (col in 0 until GRID) {
             val cell = RectF(col * w, row * h, (col + 1) * w, (row + 1) * h)
             var biggest = 0f
-            var selected: String? = null
-            for (link in links) {
-                val safe = safeExternalUri(link.url) ?: continue
-                val intersection = RectF(link.rectangle)
+            var selected: Pair<RectF, Uri>? = null
+            for (destination in destinations) {
+                val bounds = destination.first
+                val intersection = RectF(bounds)
                 if (!intersection.intersect(cell)) continue
                 val area = intersection.width() * intersection.height()
-                if (area > biggest) {
+                val current = selected?.first
+                val insideCurrent = current != null && current != bounds && current.contains(bounds)
+                val containsCurrent = current != null && current != bounds && bounds.contains(current)
+                if (insideCurrent || (!containsCurrent && area > biggest)) {
                     biggest = area
-                    selected = safe.toString()
+                    selected = destination
                 }
             }
-            put(selected ?: JSONObject.NULL)
+            put(selected?.second?.toString() ?: JSONObject.NULL)
         }
     }
 
@@ -318,17 +339,28 @@ object WidgetWork {
 class RefreshWidget(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
     override suspend fun doWork(): Result = withContext(Dispatchers.IO) {
         val id = inputData.getInt("id", AppWidgetManager.INVALID_APPWIDGET_ID)
+        refreshLocks[Math.floorMod(id, refreshLocks.size)].withLock { refresh(id) }
+    }
+
+    private suspend fun refresh(id: Int): Result {
         val prefs = Preferences(applicationContext)
-        val config = prefs.widget(id) ?: return@withContext Result.success()
-        val entry = Library.get(applicationContext).find(config.script)
-        if (entry == null || !entry.reviewed) {
-            WidgetWork.show(applicationContext, id, applicationContext.getString(R.string.configure_widget))
-            return@withContext Result.success()
-        }
+        val config = prefs.widget(id) ?: return Result.success()
+        val library = Library.get(applicationContext)
+        val entry = library.find(config.script)
         val cached = WidgetWork.image(applicationContext, id)
+        if (inputData.getBoolean("discardCache", false)) cached.delete()
+        if (entry == null || !entry.reviewed) {
+            if (entry == null) {
+                prefs.deleteWidget(id)
+                cached.delete()
+                WorkManager.getInstance(applicationContext).cancelUniqueWork("widget.periodic.$id")
+            }
+            WidgetWork.show(applicationContext, id, applicationContext.getString(R.string.configure_widget))
+            return Result.success()
+        }
         if (!inputData.getBoolean("force", false) && cached.exists() && prefs.widgetAfter(id) > System.currentTimeMillis()) {
             WidgetWork.show(applicationContext, id, "", entry, prefs.string("widget.$id.url", "").ifBlank { null })
-            return@withContext Result.success()
+            return Result.success()
         }
         val options = AppWidgetManager.getInstance(applicationContext).getAppWidgetOptions(id)
         val width = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 160).coerceIn(90, 448)
@@ -344,7 +376,11 @@ class RefreshWidget(context: Context, params: WorkerParameters) : CoroutineWorke
             val widget = result.widget ?: error("Call Script.setWidget() to publish a widget")
             val rendering = WidgetRenderer(prefs.dark(applicationContext)).render(widget, width, height)
             currentCoroutineContext().ensureActive()
-            if (prefs.widget(id) != config) return@withContext Result.success()
+            val current = library.find(entry.id)
+            if (prefs.widget(id) != config || current == null || !current.reviewed ||
+                current.source != entry.source || current.permissions != entry.permissions ||
+                current.title != entry.title || current.folder != entry.folder
+            ) return Result.success()
             cached.parentFile?.mkdirs()
             val atomic = android.util.AtomicFile(cached)
             val stream = atomic.startWrite()
@@ -358,7 +394,7 @@ class RefreshWidget(context: Context, params: WorkerParameters) : CoroutineWorke
             val after = runCatching { Instant.parse(widget.optString("refreshAfterDate")).toEpochMilli() }.getOrDefault(0)
             val url = widget.optString("url").takeIf { it.isNotBlank() && it != "null" }
             if (prefs.widget(id) != config) {
-                return@withContext Result.success()
+                return Result.success()
             }
             prefs.writeWidgetResult(id, after, url, WidgetWork.hitGrid(width, height, rendering.links))
             WidgetWork.show(applicationContext, id, "", entry, url)
@@ -369,7 +405,11 @@ class RefreshWidget(context: Context, params: WorkerParameters) : CoroutineWorke
                 ?.takeIf(String::isNotBlank)?.take(140) ?: applicationContext.getString(R.string.widget_failed)
             WidgetWork.show(applicationContext, id, message, entry, prefs.string("widget.$id.url", "").ifBlank { null })
         }
-        Result.success()
+        return Result.success()
+    }
+
+    companion object {
+        private val refreshLocks = Array(16) { Mutex() }
     }
 }
 

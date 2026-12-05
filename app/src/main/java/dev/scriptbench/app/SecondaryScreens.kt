@@ -197,7 +197,7 @@ fun SettingsScreen(
                 Divider()
                 SettingRow(tr("Documentation", "Документация"), glyph = "gallery") { sheet = "docs" }
                 Divider()
-                SettingRow(tr("About ScriptBench", "О ScriptBench"), "0.1.2", "code") { sheet = "about" }
+                SettingRow(tr("About ScriptBench", "О ScriptBench"), "0.1.3", "code") { sheet = "about" }
             }
         }
     }
@@ -253,7 +253,7 @@ fun SettingsScreen(
         }
         "docs" -> DocsSheet(ui, dismiss)
         "about" -> Sheet("ScriptBench", dismiss) {
-            Text("0.1.2 · Android 10+", color = colors.text)
+            Text("0.1.3 · Android 10+", color = colors.text)
             Text(tr("An independent Android JavaScript studio. JavaScript runs on QuickJS. Code formatting uses Prettier.",
                 "Независимая среда JavaScript для Android. Движок QuickJS, форматирование кода Prettier."), color = colors.secondary)
             SettingRow("QuickJS · MIT", glyph = "globe") { model.action { ui.open("https://bellard.org/quickjs/") } }

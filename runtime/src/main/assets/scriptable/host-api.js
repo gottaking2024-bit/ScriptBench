@@ -6,7 +6,7 @@ class Request {
     this.method = "GET"; this.headers = {}; this.body = null;
     this.timeoutInterval = 30; this.response = null; this.allowInsecureRequest = false;
   }
-  async load() {
+  async #send() {
     if (this.allowInsecureRequest) throw new Error("Request requires HTTPS with certificate validation");
     if (this.onRedirect) __api.unavailable("Request.onRedirect");
     if (this.#multipart) __api.unavailable("Request multipart uploads");
@@ -17,10 +17,17 @@ class Request {
     };
     const result = await __api.asyncCall("http", payload);
     this.response = result.response;
-    return new Data(result.body);
+    return result;
   }
-  async loadString() { return (await this.load()).toRawString(); }
-  async loadJSON() { return JSON.parse(await this.loadString()); }
+  async load() { return new Data((await this.#send()).body); }
+  async loadString() {
+    const { body, response } = await this.#send();
+    const encoding = response.textEncodingName || "utf-8";
+    const text = new Data(body).toRawString(encoding);
+    if (text == null) throw new Error("Cannot decode the response as " + encoding);
+    return text;
+  }
+  async loadJSON() { return JSON.parse((await this.loadString()).replace(/^\uFEFF/, "")); }
   async loadImage() {
     const image = Image.fromData(await this.load());
     if (!image) throw new Error("The response is not a supported image");

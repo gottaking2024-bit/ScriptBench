@@ -114,6 +114,14 @@ class Library private constructor(context: Context) : SQLiteOpenHelper(context, 
         return entry
     }
 
+    @Synchronized fun saveSource(snapshot: ScriptEntry) {
+        val stored = find(snapshot.id) ?: return
+        if (stored.updated >= snapshot.updated) return
+        require(snapshot.source.toByteArray().size <= 512_000) { "Script exceeds 512 KB" }
+        write(stored.copy(source = snapshot.source, updated = snapshot.updated))
+        refresh()
+    }
+
     @Synchronized fun remove(id: String) {
         writableDatabase.delete("scripts", "id = ?", arrayOf(id))
         refresh()

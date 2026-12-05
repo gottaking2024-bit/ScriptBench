@@ -412,8 +412,8 @@ fun AutomationSheet(model: StudioModel, script: ScriptEntry, dismiss: () -> Unit
     val context = LocalContext.current
     val colors = LocalStudioColors.current
     var minutes by remember(script.id) { mutableStateOf(model.prefs.number("schedule.${script.id}", 0).takeIf { it > 0 }?.toString() ?: "30") }
-    var parameter by remember(script.id) { mutableStateOf("") }
-    var charging by remember(script.id) { mutableStateOf(false) }
+    var parameter by remember(script.id) { mutableStateOf(model.prefs.string("schedule.${script.id}.parameter", "")) }
+    var charging by remember(script.id) { mutableStateOf(model.prefs.flag("schedule.${script.id}.charging")) }
     val available = script.reviewed && script.permits(Capability.Automation)
     val last = model.prefs.string("automation.last.${script.id}", "")
     val min = minutes.toIntOrNull()
@@ -436,8 +436,10 @@ fun AutomationSheet(model: StudioModel, script: ScriptEntry, dismiss: () -> Unit
                 }
             }
             if (model.prefs.number("schedule.${script.id}", 0) > 0) SettingRow(tr("Cancel schedule", "Отменить расписание")) {
-                Automation.cancel(context, script.id)
-                dismiss()
+                model.action {
+                    Automation.cancel(context, script.id)
+                    dismiss()
+                }
             }
             if (available) SettingRow(tr("Pin Android shortcut", "Закрепить ярлык Android"), glyph = "export") {
                 model.notice.value = if (Automation.pin(context, script)) pinned else unsupported

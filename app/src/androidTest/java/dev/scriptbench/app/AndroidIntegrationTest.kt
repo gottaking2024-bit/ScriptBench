@@ -1,9 +1,11 @@
 package dev.scriptbench.app
 
 import android.graphics.Color
+import android.graphics.RectF
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import dev.scriptbench.widget.WidgetRenderer
+import dev.scriptbench.widget.WidgetLink
 import kotlinx.coroutines.runBlocking
 import okhttp3.OkHttpClient
 import okhttp3.mockwebserver.MockResponse
@@ -159,6 +161,47 @@ class AndroidIntegrationTest {
             library.remove(allowed.id)
             ScriptNotifications.removeForDeletedScript(context, allowed.id)
         }
+    }
+
+    @Test fun autosaveKeepsNewerSourceAndCurrentPermissions() {
+        val script = library.add(ScriptEntry(title = "Autosave", source = "old", updated = 100))
+        try {
+            library.update(script.id) { it.copy(permissions = Capability.Network.bit, title = "Renamed") }
+            library.saveSource(script.copy(source = "newest", updated = 102))
+            library.saveSource(script.copy(source = "stale", updated = 101))
+            val saved = requireNotNull(library.find(script.id))
+            assertEquals("newest", saved.source)
+            assertEquals("Renamed", saved.title)
+            assertTrue(saved.permits(Capability.Network))
+        } finally {
+            library.remove(script.id)
+        }
+    }
+
+    @Test fun nestedWidgetLinkTakesPriorityOverItsParent() {
+        val parent = WidgetLink(RectF(0f, 0f, 120f, 120f), "https://example.com/parent")
+        val child = WidgetLink(RectF(4f, 4f, 16f, 16f), "https://example.com/child")
+        for (links in listOf(listOf(parent, child), listOf(child, parent))) {
+            val grid = WidgetWork.hitGrid(120, 120, links)
+            assertEquals(child.url, grid.getString(0))
+            assertEquals(parent.url, grid.getString(1))
+        }
+    }
+
+    @Test fun importKeepsPlainJavaScriptAndValidatesScriptableFields() {
+        val script = "{source: 'ordinary JavaScript'}"
+        assertEquals("Plain" to script, parseScriptImport(script, "Plain.JS"))
+        assertEquals("Package" to "return 42;",
+            parseScriptImport("""{"name":null,"script":"return 42;"}""", "Package.SCRIPTABLE"))
+        assertTrue(runCatching { parseScriptImport("""{"script":42}""", "Bad.scriptable") }.isFailure)
+        assertTrue(runCatching { parseScriptImport("<!DOCTYPE html><html>", "Page.js") }.isFailure)
+    }
+
+    @Test fun malformedBackupRollsBackPartialRestore() {
+        val idsBefore = library.readAll().map(ScriptEntry::id)
+        val invalid = """{"format":"scriptbench-library","version":1,"scripts":[{"title":"Partial","source":"return 1;"},{"title":"Invalid"}]}"""
+        assertTrue(runCatching { library.restore(invalid) }.isFailure)
+        assertEquals(idsBefore, library.readAll().map(ScriptEntry::id))
     }
 
     @Test fun backupRestoresSourcesButRequiresReview(): Unit {

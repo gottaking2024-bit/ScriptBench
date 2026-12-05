@@ -11,11 +11,11 @@ import dev.scriptbench.runtime.ScriptInput
 import dev.scriptbench.runtime.ScriptHost
 import org.json.JSONArray
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -38,15 +38,18 @@ class StudioModel(application: Application) : AndroidViewModel(application) {
     val notice = MutableStateFlow<String?>(null)
     private var saveJob: Job? = null
     private var runJob: Job? = null
+    private var activeRun: Any? = null
+    private var needsWidgetRefresh = false
+    private val drafts = mutableMapOf<String, ScriptEntry>()
+    private var exportSnapshot: ScriptEntry? = null
 
     init { viewModelScope.launch(Dispatchers.IO) { library.refresh() } }
 
     fun open(script: ScriptEntry) {
         if (opened.value?.id == script.id) return
         close()
-        opened.value = script
-        result.value = null
-        console.value = emptyList()
+        val draft = drafts[script.id]?.takeIf { it.updated > script.updated }
+        opened.value = if (draft == null) script else script.copy(source = draft.source, updated = draft.updated)
     }
 
     fun create(title: String, folder: String) = action {
@@ -63,36 +66,58 @@ class StudioModel(application: Application) : AndroidViewModel(application) {
             notice.value = "Script exceeds 512 KB"
             return
         }
-        val updated = entry.copy(source = source, updated = System.currentTimeMillis())
+        val updated = entry.copy(source = source, updated = maxOf(System.currentTimeMillis(), entry.updated + 1))
         opened.value = updated
+        drafts[entry.id] = updated
+        needsWidgetRefresh = true
         saveJob?.cancel()
         saveJob = viewModelScope.launch {
             delay(400)
-            withContext(Dispatchers.IO) { persist(updated) }
+            persist(updated)
         }
     }
 
-    private fun persist(entry: ScriptEntry) {
-        library.update(entry.id) { stored ->
-            if (stored.updated > entry.updated) stored else stored.copy(source = entry.source, updated = entry.updated)
+    private suspend fun persist(entry: ScriptEntry, refreshWidgets: Boolean = false) {
+        withContext(Dispatchers.IO) {
+            library.saveSource(entry)
+            if (refreshWidgets) WidgetWork.refreshScript(context, entry.id)
         }
+        if (drafts[entry.id]?.updated == entry.updated) drafts.remove(entry.id)
     }
 
     fun flush() {
         val entry = opened.value ?: return
+        val refresh = needsWidgetRefresh
+        needsWidgetRefresh = false
         saveJob?.cancel()
-        viewModelScope.launch(Dispatchers.IO) { persist(entry) }
+        action { persist(entry, refresh) }
     }
 
     fun close() {
         flush()
+        activeRun = null
         stop()
+        running.value = false
+        result.value = null
+        console.value = emptyList()
         opened.value = null
         editorPanel.value = null
     }
 
     fun change(id: String, transform: (ScriptEntry) -> ScriptEntry) = action {
-        val changed = withContext(Dispatchers.IO) { library.update(id, transform) } ?: return@action
+        val changed = withContext(Dispatchers.IO) {
+            var refresh = false
+            var revoked = false
+            val result = library.update(id) { previous ->
+                val updated = transform(previous)
+                revoked = previous.permissions and updated.permissions.inv() != 0
+                refresh = previous.permissions != updated.permissions || previous.title != updated.title ||
+                    previous.folder != updated.folder || previous.reviewed != updated.reviewed
+                updated
+            }
+            if (refresh) WidgetWork.refreshScript(context, id, discardCache = revoked)
+            result
+        } ?: return@action
         val current = opened.value
         if (current?.id == id) opened.value = changed.copy(source = current.source, updated = current.updated)
     }
@@ -110,13 +135,16 @@ class StudioModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun delete(script: ScriptEntry) = action {
-        if (opened.value?.id == script.id) close()
+        if (opened.value?.id == script.id) {
+            close()
+        }
+        drafts.remove(script.id)
         withContext(Dispatchers.IO) {
             Automation.cancel(context, script.id)
             library.remove(script.id)
             AndroidHost.clearScriptData(context, script.id)
             ScriptNotifications.removeForDeletedScript(context, script.id)
-            WidgetWork.reschedule(context)
+            WidgetWork.refreshScript(context, script.id, discardCache = true)
         }
     }
 
@@ -146,15 +174,7 @@ class StudioModel(application: Application) : AndroidViewModel(application) {
     }
 
     private suspend fun addImported(raw: String, name: String, openEditor: Boolean) {
-        val clean = raw.removePrefix("\uFEFF")
-        val file = name.substringAfterLast('/').removeSuffix(".js").removeSuffix(".scriptable")
-        val packageData = if (name.endsWith(".scriptable", true) || clean.trimStart().startsWith("{")) {
-            runCatching { JSONObject(clean) }.getOrNull()?.takeIf { it.has("script") || it.has("source") }
-        } else null
-        require(!name.endsWith(".scriptable", true) || packageData != null) { "Invalid .scriptable package" }
-        val source = packageData?.optString("script")?.ifEmpty { packageData.optString("source") } ?: clean
-        require(source.isNotBlank() && source.toByteArray().size <= 512_000) { "Script is empty or exceeds 512 KB" }
-        val safeName = (packageData?.optString("name")?.ifBlank { file } ?: file).take(100).ifBlank { "Imported" }
+        val (safeName, source) = parseScriptImport(raw, name)
         val entry = withContext(Dispatchers.IO) {
             library.add(ScriptEntry(title = safeName, source = source,
                 color = entries.value.size % cardColors.size, reviewed = false))
@@ -170,7 +190,23 @@ class StudioModel(application: Application) : AndroidViewModel(application) {
         notice.value = "$count ✓"
     }
 
-    fun export(uri: Uri, script: ScriptEntry?) = action {
+    fun prepareScriptExport(entry: ScriptEntry) {
+        exportSnapshot = entry
+    }
+
+    fun finishScriptExport(uri: Uri?, id: String?) {
+        val snapshot = exportSnapshot?.takeIf { it.id == id }
+        exportSnapshot = null
+        if (uri == null || id == null) return
+        action {
+            val script = snapshot ?: withContext(Dispatchers.IO) { library.find(id) } ?: error("Script not found")
+            writeExport(uri, script)
+        }
+    }
+
+    fun export(uri: Uri, script: ScriptEntry?) = action { writeExport(uri, script) }
+
+    private suspend fun writeExport(uri: Uri, script: ScriptEntry?) {
         withContext(Dispatchers.IO) {
             val stream = context.contentResolver.openOutputStream(uri, "wt") ?: error("Could not open the selected file")
             stream.bufferedWriter().use { writer ->
@@ -202,19 +238,28 @@ class StudioModel(application: Application) : AndroidViewModel(application) {
         console.value = emptyList()
         result.value = null
         running.value = true
-        runJob = viewModelScope.launch {
+        val run = Any()
+        activeRun = run
+        runJob = viewModelScope.launch(start = CoroutineStart.UNDISPATCHED) {
             try {
-                result.value = Runner.run(context, script, args, ui = ui, log = { level, text -> append(level, text) })
-                result.value?.output?.let { append("output", it.toString()) }
-                result.value?.returned?.let { append("result", it.toString()) }
+                val completed = Runner.run(context, script, args, ui = ui, log = { level, text ->
+                    viewModelScope.launch {
+                        if (activeRun === run) append(level, text)
+                    }
+                })
+                if (activeRun === run) {
+                    result.value = completed
+                    completed.output?.let { append("output", it.toString()) }
+                    completed.returned?.let { append("result", it.toString()) }
+                }
             } catch (e: CancellationException) {
-                append("stop", "Execution stopped")
+                if (activeRun === run) append("stop", "Execution stopped")
                 throw e
             } catch (e: Exception) {
                 val message = e.message ?: "Execution failed"
-                append("error", message, Capability.fromDenial(message))
+                if (activeRun === run) append("error", message, Capability.fromDenial(message))
             } finally {
-                running.value = false
+                if (activeRun === run) running.value = false
             }
         }
     }
@@ -258,4 +303,31 @@ class StudioModel(application: Application) : AndroidViewModel(application) {
             catch (e: Exception) { notice.value = e.message ?: "Operation failed" }
         }
     }
+}
+
+
+internal fun parseScriptImport(raw: String, name: String): Pair<String, String> {
+    val clean = raw.removePrefix("\uFEFF")
+    val filename = name.substringAfterLast('/')
+    val extension = filename.substringAfterLast('.', "")
+    val isPackage = extension.equals("scriptable", ignoreCase = true)
+    val fallbackName = if (isPackage || extension.equals("js", ignoreCase = true))
+        filename.substringBeforeLast('.') else filename
+    val bundle = if (isPackage) {
+        runCatching { JSONObject(clean) }.getOrNull() ?: error("Invalid .scriptable package")
+    } else null
+
+    val source = if (bundle == null) clean else
+        (bundle.opt("script") as? String)?.takeIf(String::isNotBlank)
+            ?: (bundle.opt("source") as? String)
+            ?: error("The .scriptable package contains no JavaScript")
+
+    require(source.isNotBlank() && source.toByteArray().size <= 512_000) { "Script is empty or exceeds 512 KB" }
+    val start = source.trimStart()
+    require(!start.startsWith("<!doctype html", ignoreCase = true) && !start.startsWith("<html", ignoreCase = true)) {
+        "This file is an HTML page. Use the direct URL of a JavaScript file."
+    }
+    val title = ((bundle?.opt("name") as? String)?.trim()?.takeIf(String::isNotEmpty) ?: fallbackName.trim())
+        .take(100).ifBlank { "Imported" }
+    return title to source
 }
